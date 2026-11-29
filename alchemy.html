@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Alchemy</title>
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .lede { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--teal); text-align: center; margin: 2px 0 16px; }
+  .section-title { margin-top: 22px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Vertical path: one strand, four stage names. Tap a name to open it. */
+  .path { list-style: none; margin: 0; padding: 0; }
+  .stage { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 14px; }
+  .rail { display: flex; flex-direction: column; align-items: center; }
+  .node {
+    flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1;
+    border: 2px solid transparent;
+  }
+  .node.black  { background: #1C1A18; color: var(--ivory); }
+  .node.white  { background: #FFFDF6; color: var(--pine); border-color: var(--pine); }
+  .node.yellow { background: var(--gold); color: var(--pine-deep); }
+  .node.red    { background: #C8372D; color: var(--ivory); }
+  .rail .line { flex: 1 1 auto; width: 2px; margin: 4px 0; background: var(--moss-soft); border-radius: 1px; }
+  .stage:last-child .rail .line { display: none; }
+
+  .stage-body { min-width: 0; padding-bottom: 14px; }
+  .stage:last-child .stage-body { padding-bottom: 4px; }
+
+  .stage-toggle {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 4px 2px;
+    background: none; border: none; color: inherit; font: inherit;
+  }
+  .stage-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  .stage-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.15; color: var(--pine); }
+  .stage-tag { display: block; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--teal); }
+  .stage-toggle .chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--gold); transition: transform 0.2s ease; }
+  .stage.open .stage-toggle .chev { transform: rotate(180deg); }
+
+  .stage-detail { display: none; margin-top: 6px; }
+  .stage.open .stage-detail { display: block; }
+  .stage-detail h3 { font-size: 1.1rem; margin: 10px 0 2px; color: var(--teal); }
+  .stage-detail h3:first-child { margin-top: 0; }
+  .stage-detail p { font-size: 0.95rem; margin-bottom: 6px; }
+  .stage-detail blockquote {
+    margin: 8px 0 4px; padding: 6px 0 6px 12px;
+    border-left: 3px solid var(--gold); font-style: italic; font-size: 0.95rem;
+  }
+  .stage-detail blockquote cite { display: block; margin-top: 2px; font-style: normal; font-size: 0.8rem; color: var(--ink-soft); }
+  .stage-detail .tags { margin-top: 10px; }
+
+  .links { display: flex; flex-direction: column; gap: 8px; }
+  a.pill-link {
+    display: flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--moss); border-radius: 999px; background: #FFFDF6;
+    color: var(--pine); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; text-decoration: none;
+  }
+  a.pill-link:active { background: var(--ivory-dim); }
+  a.pill-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content">
+
+    <p class="lede">The Great Work, in four stages</p>
+
+    <div class="card" id="introCard"></div>
+
+    <h2 class="section-title">Matter and soul</h2>
+    <div class="card teal-accent" id="soulCard"></div>
+
+    <h2 class="section-title">The four stages</h2>
+    <p class="muted">Alchemical transmutation moves through four stages, each one changing the matter in the vessel and the person working it. Tap a name to open it.</p>
+    <ol class="path" id="path"></ol>
+
+    <hr class="divider">
+
+    <h2>Further reading</h2>
+    <div class="links" id="reading"></div>
+
+  </div>
+</div>
+
+<script src="shared/alchemy-data.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'alchemy', title: 'Alchemy', eyebrow: "Alyssa's Guide to Witchcraft" });
+
+function para(text) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  return p;
+}
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text) e.textContent = text;
+  return e;
+}
+
+const D = AlchemyData;
+D.INTRO.forEach(t => document.getElementById('introCard').appendChild(para(t)));
+D.MATTER_AND_SOUL.forEach(t => document.getElementById('soulCard').appendChild(para(t)));
+
+const path = document.getElementById('path');
+D.STAGES.forEach(s => {
+  const li = el('li', 'stage');
+  li.id = 'stage-' + s.id;
+
+  const rail = el('div', 'rail');
+  rail.appendChild(el('div', 'node ' + s.tone, s.numeral));
+  rail.appendChild(el('div', 'line'));
+
+  const body = el('div', 'stage-body');
+  const btn = el('button', 'stage-toggle');
+  btn.type = 'button';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'detail-' + s.id);
+  const label = el('span');
+  label.appendChild(el('span', 'stage-name', s.name));
+  label.appendChild(el('span', 'stage-tag', s.tag));
+  btn.appendChild(label);
+  btn.insertAdjacentHTML('beforeend', '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>');
+
+  const detail = el('div', 'card stage-detail');
+  detail.id = 'detail-' + s.id;
+  detail.appendChild(el('h3', '', 'In the vessel'));
+  detail.appendChild(para(s.vessel));
+  detail.appendChild(el('h3', '', 'In you'));
+  detail.appendChild(para(s.you));
+  if (s.quote) {
+    const bq = el('blockquote', '', '“' + s.quote.text + '”');
+    bq.appendChild(el('cite', '', '— ' + s.quote.by));
+    detail.appendChild(bq);
+  }
+  detail.appendChild(el('h3', '', 'Correspondences'));
+  const tags = el('div', 'tags');
+  s.tags.forEach(t => tags.appendChild(el('span', 'pill', t)));
+  detail.appendChild(tags);
+
+  btn.addEventListener('click', () => {
+    const willOpen = !li.classList.contains('open');
+    path.querySelectorAll('.stage').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.stage-toggle').setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      li.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  body.appendChild(btn);
+  body.appendChild(detail);
+  li.appendChild(rail);
+  li.appendChild(body);
+  path.appendChild(li);
+});
+
+const reading = document.getElementById('reading');
+D.READING.forEach(r => {
+  const a = el('a', 'pill-link', r.label);
+  a.href = r.href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  reading.appendChild(a);
+});
+</script>
+</body>
+</html>

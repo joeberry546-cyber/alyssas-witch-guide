@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Neoplatonism</title>
+<link rel="stylesheet" href="shared/styles.css">
+<link rel="stylesheet" href="shared/traditions.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content" id="root"></div>
+</div>
+
+<script src="shared/neoplatonism-data.js"></script>
+<script src="shared/traditions.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'neoplatonism', title: 'Neoplatonism', eyebrow: 'Traditions' });
+renderTradition(NeoplatonismData);
+</script>
+</body>
+</html>

@@ -9,8 +9,9 @@
     { id: 'days', href: 'days.html', label: 'Days of the Week', glyph: '✧' },
     { id: 'astrology', href: 'astrology.html', label: 'Astrology', glyph: '✶' },
     { id: 'tarot', href: 'tarot.html', label: 'Tarot', glyph: '🜁' },
-    { id: 'pyramid', href: 'pyramid.html', label: "Witches' Pyramid", glyph: '▲' },
     { id: 'spellcrafting', href: 'spellcrafting.html', label: 'Spellcrafting', glyph: '✦' },
+    { id: 'pyramid', href: 'pyramid.html', label: "Witches' Pyramid", glyph: '▲' },
+    { id: 'alchemy', href: 'alchemy.html', label: 'Alchemy', glyph: '⚗' },
     { id: 'herbs', href: 'herbs.html', label: 'Herbs', glyph: '❧' },
     { id: 'crystals', href: 'crystals.html', label: 'Crystals', glyph: '◆' },
     { id: 'colors', href: 'colors.html', label: 'Colors', glyph: '❖' },
@@ -24,7 +25,14 @@
     { id: 'greek-roman', href: 'greek-roman.html', label: 'Greek and Roman', glyph: 'Ω' },
     { id: 'norse', href: 'norse.html', label: 'Norse', glyph: 'ᛟ' },
     { id: 'celtic', href: 'celtic.html', label: 'Celtic', glyph: '☘' },
-    { id: 'other-pantheons', href: 'other-pantheons.html', label: 'Other Pantheons', glyph: '☥' }
+    { id: 'other-pantheons', href: 'other-pantheons.html', label: 'Other Pantheons', glyph: '☥' },
+    { id: 'pythagoreanism', href: 'pythagoreanism.html', label: 'Pythagoreanism', glyph: '⊛' },
+    { id: 'epicureanism', href: 'epicureanism.html', label: 'Epicureanism', glyph: '⊛' },
+    { id: 'stoicism', href: 'stoicism.html', label: 'Stoicism', glyph: '⊛' },
+    { id: 'neoplatonism', href: 'neoplatonism.html', label: 'Neoplatonism', glyph: '⊛' },
+    { id: 'hermeticism', href: 'hermeticism.html', label: 'Hermeticism', glyph: '⊛' },
+    { id: 'emerald-tablet', href: 'emerald-tablet.html', label: 'The Emerald Tablet', glyph: '⊛' },
+    { id: 'kybalion', href: 'kybalion.html', label: 'The Kybalion', glyph: '⊛' }
   ];
 
   window.initNav = function ({ page, title, eyebrow }) {
