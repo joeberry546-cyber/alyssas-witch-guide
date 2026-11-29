@@ -27,12 +27,23 @@
     { id: 'celtic', href: 'celtic.html', label: 'Celtic', glyph: '☘' },
     { id: 'other-pantheons', href: 'other-pantheons.html', label: 'Other Pantheons', glyph: '☥' },
     { id: 'pythagoreanism', href: 'pythagoreanism.html', label: 'Pythagoreanism', glyph: '⊛' },
+    { id: 'taoism', href: 'taoism.html', label: 'Taoism', glyph: '⊛' },
+    { id: 'buddhism', href: 'buddhism.html', label: 'Buddhism', glyph: '⊛' },
     { id: 'epicureanism', href: 'epicureanism.html', label: 'Epicureanism', glyph: '⊛' },
     { id: 'stoicism', href: 'stoicism.html', label: 'Stoicism', glyph: '⊛' },
+    { id: 'gnosticism', href: 'gnosticism.html', label: 'Gnosticism', glyph: '⊛' },
     { id: 'neoplatonism', href: 'neoplatonism.html', label: 'Neoplatonism', glyph: '⊛' },
     { id: 'hermeticism', href: 'hermeticism.html', label: 'Hermeticism', glyph: '⊛' },
     { id: 'emerald-tablet', href: 'emerald-tablet.html', label: 'The Emerald Tablet', glyph: '⊛' },
-    { id: 'kybalion', href: 'kybalion.html', label: 'The Kybalion', glyph: '⊛' }
+    { id: 'kybalion', href: 'kybalion.html', label: 'The Kybalion', glyph: '⊛' },
+    { id: 'kabbalah', href: 'kabbalah.html', label: 'Kabbalah', glyph: '⊛' },
+    { id: 'rosicrucians', href: 'rosicrucians.html', label: 'Rosicrucians', glyph: '⊛' },
+    { id: 'freemasonry', href: 'freemasonry.html', label: 'Freemasonry', glyph: '⊛' },
+    { id: 'theosophy', href: 'theosophy.html', label: 'Theosophy', glyph: '⊛' },
+    { id: 'golden-dawn', href: 'golden-dawn.html', label: 'Golden Dawn', glyph: '⊛' },
+    { id: 'thelema', href: 'thelema.html', label: 'Thelema', glyph: '⊛' },
+    { id: 'wicca', href: 'wicca.html', label: 'Wicca', glyph: '⊛' },
+    { id: 'neopaganism', href: 'neopaganism.html', label: 'Neopaganism', glyph: '⊛' }
   ];
 
   window.initNav = function ({ page, title, eyebrow }) {

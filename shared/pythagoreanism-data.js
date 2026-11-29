@@ -52,7 +52,8 @@
             "Line 3 is harmony, the third thing that reconciles the duality.",
             "Line 4 is manifestation or material completeness (4 elements).",
             "Together they form the Decad, or the perfect whole.",
-            "Also, line 1 is fire: the source, 2 is water, 3 is air, and 4 is earth, just like in the Emerald Tablet. Creation comes from the source through the duality of active and receptive energies, goes through the air and gains motion, life, etc. (breath of life), and finally is made manifest in earth in physical form."
+            "Also, line 1 is fire: the source, 2 is water, 3 is air, and 4 is earth, just like in the Emerald Tablet. Creation comes from the source through the duality of active and receptive energies, goes through the air and gains motion, life, etc. (breath of life), and finally is made manifest in earth in physical form.",
+            "It is also the beginning of geometry. A point is 0 dimensions, 2 points define a line, 3 points define a plane and 4 points define a solid."
           ]},
           { type: "aside", text: "My thoughts on whether creation runs top down or bottom up are on the Emerald Tablet page." }
         ]

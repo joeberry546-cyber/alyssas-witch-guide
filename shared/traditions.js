@@ -38,6 +38,9 @@
             box.appendChild(row);
           });
           break;
+        case 'sefirot':
+          if (window.buildTreeOfLife) window.buildTreeOfLife(box);
+          break;
         case 'tetractys': {
           const t = el('div', 'tetractys');
           t.setAttribute('role', 'img');
