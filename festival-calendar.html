@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Festival Calendar</title>
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .fc-sub { margin: 0; text-align: center; }
+  .fc-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-bottom:12px; }
+  .fc-btn { font-family: var(--font-body); font-size:0.85rem; background:#FFFDF6; color:var(--pine-deep); border:1px solid var(--moss-soft); border-radius:999px; padding:6px 14px; cursor:pointer; min-height:36px; }
+  .fc-btn:hover { border-color: var(--gold); }
+  .fc-btn[aria-pressed="true"] { background: var(--pine); color: var(--ivory); border-color: var(--pine); }
+  .fc-arrows { display:inline-flex; gap:6px; }
+  .fc-select { font-family: var(--font-body); font-size:0.9rem; padding:6px 8px; border:1px solid var(--moss-soft); border-radius:8px; background:#FFFDF6; color:var(--ink); min-height:36px; }
+  .fc-group { margin-bottom:10px; }
+  .fc-group h3 { font-size:1rem; margin:0 0 6px; }
+  .fc-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  details.fc-filters > summary { cursor:pointer; font-family:var(--font-display); font-size:1.15rem; color:var(--pine); }
+  .fc-strip { margin-bottom:12px; }
+  .fc-strip-title { font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px; }
+  .fc-strip-items { display:flex; flex-wrap:wrap; gap:6px; }
+  .fc-spill { font-family:var(--font-body); font-size:0.78rem; background:#FFFDF6; border:2px dotted var(--c); color:var(--ink); border-radius:999px; padding:3px 10px; cursor:pointer; text-align:left; }
+  .fc-dow, .fc-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; }
+  .fc-dow div { text-align:center; font-size:0.7rem; color:var(--ink-soft); padding:2px 0; }
+  .fc-cell { background:#FFFDF6; border:1px solid var(--ivory-dim); border-radius:8px; min-height:58px; padding:3px; text-align:left; font-family:var(--font-body); cursor:pointer; display:flex; flex-direction:column; gap:2px; color:var(--ink); }
+  .fc-cell.blank { background:transparent; border:none; cursor:default; }
+  .fc-cell .dn { font-size:0.78rem; font-weight:600; }
+  .fc-cell.today { border:2px solid var(--pine); }
+  .fc-cell.today .dn { color:var(--pine-deep); }
+  .fc-cell.sel { box-shadow:0 0 0 2px var(--gold); }
+  .fc-marks { display:flex; flex-wrap:wrap; gap:2px; }
+  .mk { --c: var(--gold); display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; font-size:9px; font-weight:700; line-height:1; box-sizing:border-box; position:relative; }
+  .p-greco-roman { --c: var(--gold); }
+  .p-norse { --c: var(--teal); }
+  .p-celtic { --c: var(--rose-deep); }
+  .mk-fixed { background:var(--c); color:var(--ivory); }
+  .p-greco-roman.mk-fixed { color: var(--pine-deep); }
+  .mk-est { border:2px dotted var(--c); color:var(--ink); }
+  .mk-monthly { border:1.5px dashed var(--c); color:var(--ink); }
+  .mk-sabbat { background:var(--pine); color:var(--gold); font-size:11px; border-radius:4px; }
+  .mk sup { position:absolute; top:-5px; right:-4px; font-size:8px; font-weight:700; color:var(--ink); background:var(--ivory); border-radius:6px; padding:0 2px; }
+  .fc-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:0.78rem; color:var(--ink-soft); margin:10px 0 14px; }
+  .fc-legend span.it { display:inline-flex; align-items:center; gap:5px; }
+  .fc-year { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:560px) { .fc-year { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:860px) { .fc-year { grid-template-columns:repeat(3,1fr); } }
+  .fc-mini { background:#FFFDF6; border:1px solid var(--moss-soft); border-radius:12px; padding:8px; }
+  .fc-mini .fc-grid { gap:2px; }
+  .ymc { border:none; background:transparent; font-family:var(--font-body); font-size:0.7rem; padding:2px 0; min-height:30px; border-radius:6px; cursor:pointer; color:var(--ink); display:flex; flex-direction:column; align-items:center; }
+  .ymc.today { outline:2px solid var(--pine); }
+  .ymc .slots { display:flex; gap:2px; height:6px; margin-top:2px; }
+  .ymc .slots i { width:6px; height:6px; border-radius:50%; display:block; }
+  .ymc .slots i.on { background:var(--c); }
+  .ymc .ys { font-size:9px; color:var(--gold); line-height:1; }
+  .fc-detail { margin-top:14px; }
+  .fc-rows { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+  .fc-row { text-align:left; font-family:var(--font-body); background:#FFFDF6; border:1px solid var(--moss-soft); border-radius:10px; padding:8px 10px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; align-items:center; color:var(--ink); }
+  .fc-row:hover { border-color: var(--gold); }
+  .fc-meta { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px; }
+  .fc-when { margin:4px 0; }
+  .fc-note { margin:6px 0 0; font-size:0.9rem; }
+  .fc-back { margin-bottom:8px; }
+  details.fc-nodate > summary { cursor:pointer; font-family:var(--font-display); font-size:1.15rem; color:var(--pine); }
+  .fc-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content">
+
+    <p class="muted fc-sub">Holy days in the Greek, Roman, Norse, and Celtic worlds</p>
+    <div class="divider"></div>
+
+    <div class="card">
+      <details class="fc-filters" open>
+        <summary>Filters &amp; layers</summary>
+        <div class="fc-group" style="margin-top:10px;">
+          <h3>Tradition</h3>
+          <div class="fc-chips" id="chipsPantheon"></div>
+        </div>
+        <div class="fc-group">
+          <h3>Evidence</h3>
+          <div class="fc-chips" id="chipsStat"></div>
+        </div>
+        <div class="fc-group" style="margin-bottom:0;">
+          <h3>Layers</h3>
+          <div class="fc-chips" id="chipsLayers"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="fc-controls" id="controls"></div>
+    <div class="fc-strip" id="strip"></div>
+    <div id="calendar"></div>
+    <div class="fc-legend" id="legend"></div>
+    <div class="fc-detail" id="detail"></div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+      <details class="fc-nodate" id="nodate">
+        <summary>Festivals without a fixed date</summary>
+        <div class="fc-list" id="nodateList"></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>About the Greek dates</h3>
+      <p class="small">Athenian months began at the new moon, and the year began with the first new moon after the summer solstice. This page estimates each festival's date from the actual moon and sun for the year you're viewing. Ancient Athenians observed the moon directly and added a leap month when they judged the seasons had drifted, so real dates could differ by a day or more, and other Greek cities kept different calendars. Roman festivals follow a fixed calendar and don't move. Dotted outlines mark estimated or approximate dates, and dashed lines mark observances that recur every month.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+</script>
+<script src="shared/astro-core.js"></script>
+<script src="shared/wheel-data.js"></script>
+<script src="shared/festivals-data.js"></script>
+<script src="shared/nav.js"></script>
+<script src="shared/festival-calendar.js"></script>
+</body>
+</html>

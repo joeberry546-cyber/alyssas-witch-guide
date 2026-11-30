@@ -42,10 +42,27 @@
   .pair{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--pine-deep);text-align:center;padding:9px 0;font-weight:500}
   .pair em{color:var(--gold);font-weight:400;padding:0 .2em}
 
+  /* Tappable ideals + explanation box */
+  .pair{line-height:1.5}
+  .ideal{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 3px;border-bottom:1px dotted var(--gold);-webkit-tap-highlight-color:transparent;transition:color .2s,border-color .2s}
+  .ideal:hover{color:var(--teal)}
+  .ideal:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+  .ideal[aria-expanded="true"]{color:var(--teal);border-bottom:1px solid var(--teal)}
+  .ideal-box{margin:14px 0 8px;padding:16px 18px 18px;border:1px solid var(--ivory-dim);border-radius:12px;background:var(--ivory);text-align:center}
+  .ideal-box[hidden]{display:none}
+  .ib-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--pine);letter-spacing:.02em}
+  .ib-text{font-family:'Lora',serif;font-size:.98rem;line-height:1.6;color:var(--ink);margin-top:8px;text-align:left}
+  .ib-shadow{margin-top:14px;padding-top:12px;border-top:1px solid var(--ivory-dim);font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink-soft)}
+  .ib-shadow .lbl{font-style:italic;color:var(--rose-deep);margin-right:.4em}
+  .ib-shadow .word{font-weight:600;color:var(--pine-deep)}
+
   /* Notable quotes */
   .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--pine-deep);text-align:center;font-size:1.4rem;line-height:1.35}
   .quote-by{text-align:center;color:var(--gold);font-family:'Lora',serif;font-size:.82rem;letter-spacing:.06em;margin-top:8px}
   .acc-body .quote:first-child{margin-top:8px}
+  .quote-long{font-size:1.2rem;line-height:1.45;margin-top:16px}
+  .quote-multi p{margin:0 0 .75em}
+  .quote-multi p:last-child{margin-bottom:0}
 
   @media (prefers-reduced-motion:reduce){.preview,.chev{transition:none}}
 </style>
@@ -70,6 +87,8 @@
       <div class="mantra">Here we are</div>
       <div class="orn">✦</div>
       <div class="mantra">The treasure you seek is in the cave you fear to enter</div>
+      <div class="orn">✦</div>
+      <div class="mantra">Follow your bliss</div>
     </div>
   </section>
 
@@ -94,13 +113,18 @@
     </button>
     <div class="acc-body" id="body-temper">
       <div class="temper-head">temper</div>
-      <div class="pair">Discipline <em>with</em> Resilience</div>
-      <div class="pair">Confidence <em>with</em> Humility</div>
-      <div class="pair">Power <em>with</em> Responsibility</div>
-      <div class="pair">Grace <em>with</em> Humor</div>
-      <div class="pair">Love <em>with</em> Solitude</div>
-      <div class="pair">Knowledge <em>with</em> Experience</div>
-      <div class="pair">Mystery <em>with</em> Curiosity</div>
+      <div class="pair"><button type="button" class="ideal" data-id="discipline" aria-expanded="false" aria-controls="ideal-box">Discipline</button> <em>with</em> <button type="button" class="ideal" data-id="resilience" aria-expanded="false" aria-controls="ideal-box">Resilience</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="confidence" aria-expanded="false" aria-controls="ideal-box">Confidence</button> <em>with</em> <button type="button" class="ideal" data-id="humility" aria-expanded="false" aria-controls="ideal-box">Humility</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="power" aria-expanded="false" aria-controls="ideal-box">Power</button> <em>with</em> <button type="button" class="ideal" data-id="responsibility" aria-expanded="false" aria-controls="ideal-box">Responsibility</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="grace" aria-expanded="false" aria-controls="ideal-box">Grace</button> <em>with</em> <button type="button" class="ideal" data-id="humor" aria-expanded="false" aria-controls="ideal-box">Humor</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="love" aria-expanded="false" aria-controls="ideal-box">Love</button> <em>with</em> <button type="button" class="ideal" data-id="solitude" aria-expanded="false" aria-controls="ideal-box">Solitude</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="knowledge" aria-expanded="false" aria-controls="ideal-box">Knowledge</button> <em>with</em> <button type="button" class="ideal" data-id="experience" aria-expanded="false" aria-controls="ideal-box">Experience</button></div>
+      <div class="pair"><button type="button" class="ideal" data-id="mystery" aria-expanded="false" aria-controls="ideal-box">Mystery</button> <em>with</em> <button type="button" class="ideal" data-id="curiosity" aria-expanded="false" aria-controls="ideal-box">Curiosity</button></div>
+      <div class="ideal-box" id="ideal-box" role="region" aria-live="polite" hidden>
+        <div class="ib-name"></div>
+        <div class="ib-text"></div>
+        <div class="ib-shadow"><span class="lbl">Shadow:</span><span class="word"></span></div>
+      </div>
       <div class="fairy-star" style="text-align:center;margin-top:18px;">
         <img src="assets/fairy-star.svg" alt="Seven-pointed fairy star with a circle behind it" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;">
       </div>
@@ -118,6 +142,31 @@
       <div class="orn">✦</div>
       <div class="quote">“We are starstuff. We are the universe made manifest, trying to figure itself out.”</div>
       <div class="quote-by">— Delenn, Babylon 5</div>
+      <div class="orn">✦</div>
+      <div class="quote">“It is possible to commit no mistakes and still lose. That is not weakness; that is life.”</div>
+      <div class="quote-by">— Jean-Luc Picard, Star Trek: The Next Generation, “Peak Performance”</div>
+      <div class="orn">✦</div>
+      <div class="quote">“Always throw spilled salt over your left shoulder. Keep rosemary by your garden gate. Plant lavender for luck. And fall in love whenever you can.”</div>
+      <div class="quote-by">— Alice Hoffman, Practical Magic (Sally Owens)</div>
+      <div class="orn">✦</div>
+      <div class="quote">“Live a little. Live a lot!”</div>
+      <div class="quote-by">— Alice Hoffman, Practical Magic 2 (Franny)</div>
+      <div class="orn">✦</div>
+      <div class="quote">“Nothing is true. Everything is permitted.”</div>
+      <div class="quote-by">— Ezio Auditore da Firenze, Assassin’s Creed: Revelations</div>
+      <div class="quote quote-long">“To say that nothing is true, is to realize that the foundations of society are fragile, and that we are the shepherds of our civilization. To say that everything is permitted, is to understand that we are the architects of our actions, and that we must live with their consequences, whether glorious or tragic.”</div>
+      <div class="quote-by">— Ezio Auditore da Firenze, Assassin’s Creed: Revelations</div>
+      <div class="orn">✦</div>
+      <div class="quote quote-long quote-multi">
+        <p>There will be times when the struggle seems impossible. I know this already. Alone, unsure, dwarfed by the scale of the enemy.</p>
+        <p>Remember this: Freedom is a pure idea. It occurs spontaneously and without instruction. Random acts of insurrection are occurring constantly throughout the galaxy. There are whole armies, battalions that have no idea that they’ve already enlisted in the cause.</p>
+        <p>Remember that the frontier of the Rebellion is everywhere, and even the smallest act of insurrection pushes our lines forward.</p>
+        <p>And then remember this: the Imperial need for control is so desperate because it’s so unnatural. Tyranny requires constant effort. It breaks. It leaks. Authority is brittle. Oppression is the mask of fear.</p>
+        <p>Remember that.</p>
+        <p>And know this: the day will come when all these skirmishes and battles, these moments of defiance will have flooded the banks of the empire’s authority, and there will be one too many. One single thing will break the siege.</p>
+        <p>Remember this: Try.</p>
+      </div>
+      <div class="quote-by">— Karis Nemik, “The Trail of Political Consciousness,” Andor, Season 1</div>
     </div>
   </section>
 </main>
@@ -136,12 +185,53 @@ initNav({ page: 'principles', title: 'Principles', eyebrow: 'By This Light' });
     });
   });
 
+
+  // Guiding pairs: tap an ideal to read what it means and its shadow
+  var ideals = {
+    discipline:{n:'Discipline',sh:'rigidity',t:'Show up for yourself, even when it is difficult and you don\u2019t want to. Consistent pursuit of your ambitions and aspirations is the key to success. Don\u2019t punish yourself for missing a workout or falling short. That\u2019s life.'},
+    resilience:{n:'Resilience',sh:'aimlessness',t:'Allow yourself to fail, but only if you learn and continue on. Things will not go to plan. Adapt the plan. Stay focused on the goal.'},
+    confidence:{n:'Confidence',sh:'arrogance',t:'Know yourself well enough to know what you are capable of and push your limits. But also know your limits. Confidence is knowing you\u2019ll be okay if you don\u2019t succeed.'},
+    humility:{n:'Humility',sh:'pushover',t:'There is always something to learn from others, and there is always someone out there better than you. Remember that everyone has value. Don\u2019t forget your own.'},
+    power:{n:'Power',sh:'dominance',t:'You have power and influence over the people and situations around you. Often more than you think. One person can make a difference. Use your power wisely.'},
+    responsibility:{n:'Responsibility',sh:'martyrdom',t:'You are responsible for those over whom you exert power. Remember that you can only solve what is in your power. Not everything can be fixed.'},
+    grace:{n:'Grace',sh:'haughtiness',t:'Read the room. Be polite and proper. Carry yourself appropriately, both socially and physically. Make others feel at ease, but not at the expense of your boundaries. De-escalate threats when possible. Be the kind of person others feel safe around.'},
+    humor:{n:'Humor',sh:'sarcasm',t:'Don\u2019t take things, including yourself, too seriously. Charisma can manifest in many ways. There is a time for jokes and a time for seriousness. Never punch down with a joke.'},
+    love:{n:'Love',sh:'dependence',t:'We are social creatures, and the vulnerability of love is the most beautiful part of life. Love deeply. \u201cFall in love whenever you can.\u201d \u2013Practical Magic. Just don\u2019t lose yourself in someone else.'},
+    solitude:{n:'Solitude',sh:'isolation',t:'Time alone is important. Being happy with one\u2019s own company is important. Use solitude to recharge so you can show up for the people you love. Remember that you are part of a community. Don\u2019t get stuck in the hermit\u2019s cave.'},
+    knowledge:{n:'Knowledge',sh:'pedantry',t:'Never stop learning and researching. Knowledge is power and must be used accordingly. Remember that knowledge itself is not the goal.'},
+    experience:{n:'Experience',sh:'recklessness',t:'Life is to be experienced even before it is understood. There are a myriad of incredible experiences to be had and a life well lived includes as many of them as possible. Just don\u2019t chase the thrill off the cliff.'},
+    mystery:{n:'Mystery',sh:'superstition',t:'All the knowledge in the world doesn\u2019t take away the magic of an eclipse or a sunrise. The world is magic and there are things worth knowing that can\u2019t be put into words. Understand as much as you can, and don\u2019t lose your sense of wonder.'},
+    curiosity:{n:'Curiosity',sh:'restlessness',t:'Even questions that can\u2019t be answered still need to be asked. Keep searching, keep asking. \u201cI don\u2019t know\u201d is the beginning of wisdom. Find out everything that can be found out, and learn to be comfortable in uncertainty.'}
+  };
+  var ibox = document.getElementById('ideal-box');
+  var ibtns = document.querySelectorAll('.ideal');
+  var current = null;
+  ibtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-id');
+      if (current === id){
+        ibox.hidden = true; current = null;
+        ibtns.forEach(function(x){ x.setAttribute('aria-expanded','false'); });
+        return;
+      }
+      var d = ideals[id];
+      ibox.querySelector('.ib-name').textContent = d.n;
+      ibox.querySelector('.ib-text').textContent = d.t;
+      ibox.querySelector('.ib-shadow .word').textContent = d.sh;
+      ibox.hidden = false; current = id;
+      ibtns.forEach(function(x){ x.setAttribute('aria-expanded', x === b ? 'true' : 'false'); });
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ibox.scrollIntoView({block:'nearest', behavior: rm ? 'auto' : 'smooth'});
+    });
+  });
+
   // Cycling mantra preview (shown while Mantras is collapsed)
   var items = [
     {t:'Thou art that', caps:true},
     {t:'Don’t confuse consumption with experience'},
     {t:'Here we are'},
-    {t:'The treasure you seek is in the cave you fear to enter'}
+    {t:'The treasure you seek is in the cave you fear to enter'},
+    {t:'Follow your bliss'}
   ];
   var box = document.getElementById('preview');
   var txt = document.getElementById('preview-text');

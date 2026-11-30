@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Metals</title>
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .group-head { margin: 22px 0 6px; }
+  .group-head h3 { margin: 0 0 2px; }
+  .group-head p { margin: 0 0 10px; }
+  .symbol-tile .sym { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.1; }
+  .symbol-tile .sym.long { font-size: 0.95rem; }
+  .symbol-grid.path { gap: 24px 20px; }
+  .symbol-grid.path .symbol-tile { position: relative; }
+  .symbol-grid.path .symbol-tile::after { position: absolute; color: var(--teal); font-size: 1rem; line-height: 1; }
+  .symbol-grid.path .flow-r::after { content: '\2192'; right: -17px; top: 50%; transform: translateY(-50%); }
+  .symbol-grid.path .flow-l::after { content: '\2190'; left: -17px; top: 50%; transform: translateY(-50%); }
+  .symbol-grid.path .flow-d::after { content: '\2193'; bottom: -19px; left: 50%; transform: translateX(-50%); }
+  .metal-detail { margin-top: 12px; display: none; }
+  .metal-detail.open { display: block; }
+  .metal-detail .detail-head { display:flex; align-items:center; gap:10px; margin-bottom: 6px; }
+  .metal-detail .detail-glyph { font-size: 1.6rem; color: var(--pine); }
+  .metal-detail h2 { margin: 0; }
+  .metal-detail .pills { margin: 8px 0 12px; }
+  .metal-detail .pills .pill { margin-bottom: 4px; }
+  .metal-detail h4 { margin: 14px 0 4px; color: var(--teal); }
+  .metal-detail p { margin: 0 0 6px; }
+  .metal-detail .see-also, .metal-detail .src { font-size: 0.8rem; color: var(--ink-soft); margin-top: 12px; }
+  .metal-detail a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
+  .metal-detail a:hover { color: var(--pine); text-decoration-style: solid; }
+  .sources-card a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
+  .sources-card li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content">
+
+    <p class="muted center small" id="intro"></p>
+    <div id="groups"></div>
+
+    <div class="divider"></div>
+
+    <div class="card sources-card">
+      <h3>Sources and notes</h3>
+      <p class="small muted">The seven traditional pairings are well documented. Alloy and modern associations vary from author to author, and the blurbs here are written in my own words as a starting point to edit.</p>
+      <ul class="small" id="sourceList" style="margin:0; padding-left:18px;"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script src="shared/metals-data.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'metals', title: "Metals", eyebrow: "Alyssa's Guide to Witchcraft" });
+
+const D = MetalsData;
+document.getElementById('intro').textContent = D.INTRO;
+
+const groupsEl = document.getElementById('groups');
+const detailBoxes = {};   // group id -> detail element
+let selectedTile = null;
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function showMetal(m, tile) {
+  if (selectedTile) selectedTile.classList.remove('selected');
+  tile.classList.add('selected');
+  selectedTile = tile;
+
+  Object.keys(detailBoxes).forEach(k => detailBoxes[k].classList.remove('open'));
+  const box = detailBoxes[m.group];
+
+  const pills = [];
+  pills.push(`<span class="pill gold">${m.planetGlyph ? m.planetGlyph + ' ' : ''}${esc(m.planet)}</span>`);
+  if (m.day && m.day !== 'Any') pills.push(`<span class="pill rose">${esc(m.day)}</span>`);
+  pills.push(`<span class="pill">${esc(m.element)}</span>`);
+  if (m.group === 'modern') pills.push(`<span class="pill teal">Modern association</span>`);
+
+  const links = m.links.map(l => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ');
+  const srcs = (m.sources || []).map(id => {
+    const s = D.SOURCES[id];
+    return s.href ? `<a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
+  }).join('; ');
+
+  box.innerHTML = `
+    <div class="detail-head">
+      <span class="detail-glyph">${m.planetGlyph || ''}</span>
+      <h2>${esc(m.name)}</h2>
+    </div>
+    <div class="pills">${pills.join('')}</div>
+    <p>${esc(m.keywords.join(', '))}.</p>
+    <h4>History</h4>
+    <p>${esc(m.history)}</p>
+    <h4>Working with it</h4>
+    <p>${esc(m.working)}</p>
+    <p class="see-also">See also: ${links}</p>
+    ${srcs ? `<p class="src">Sources: ${srcs}</p>` : `<p class="src">Modern association; no traditional source.</p>`}
+  `;
+  box.classList.add('open');
+}
+
+let firstTile = null, firstMetal = null;
+
+D.GROUPS.forEach(g => {
+  const wrap = document.createElement('section');
+  wrap.innerHTML = `<div class="group-head"><h3>${esc(g.title)}</h3><p class="muted small">${esc(g.sub)}</p></div>`;
+  const grid = document.createElement('div');
+  grid.className = 'symbol-grid';
+  wrap.appendChild(grid);
+  const box = document.createElement('div');
+  box.className = 'card rose-accent metal-detail';
+  wrap.appendChild(box);
+  detailBoxes[g.id] = box;
+
+  if (g.id === 'seven') grid.classList.add('path');
+  D.METALS.filter(m => m.group === g.id).forEach((m, i, arr) => {
+    const tile = document.createElement('div');
+    tile.className = 'symbol-tile';
+    const long = m.symbol.length > 2;
+    tile.innerHTML = `<span class="sym${long ? ' long' : ''}">${esc(m.symbol)}</span><span class="label">${esc(m.name.replace(/ \(.*\)/, ''))}</span>`;
+    tile.addEventListener('click', () => showMetal(m, tile));
+    if (g.id === 'seven') {
+      // snaking path: left to right on row 1, down, then right to left on row 2
+      if (i < 4) { tile.style.gridRow = 1; tile.style.gridColumn = i + 1; tile.classList.add(i < 3 ? 'flow-r' : 'flow-d'); }
+      else { tile.style.gridRow = 2; tile.style.gridColumn = 4 - (i - 4); if (i < arr.length - 1) tile.classList.add('flow-l'); }
+    }
+    grid.appendChild(tile);
+    if (!firstTile) { firstTile = tile; firstMetal = m; }
+  });
+  groupsEl.appendChild(wrap);
+});
+
+const list = document.getElementById('sourceList');
+Object.values(D.SOURCES).forEach(s => {
+  const li = document.createElement('li');
+  li.innerHTML = s.href ? `<a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
+  list.appendChild(li);
+});
+
+showMetal(firstMetal, firstTile);
+</script>
+</body>
+</html>

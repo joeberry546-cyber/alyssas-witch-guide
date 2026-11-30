@@ -105,6 +105,9 @@
 </div>
 
 <script src="shared/celtic-data.js"></script>
+<script src="shared/wheel-data.js"></script>
+<script src="shared/festivals-data.js"></script>
+<script src="shared/festival-lines.js"></script>
 <script src="shared/nav.js"></script>
 <script>
 initNav({ page: 'celtic', title: "Celtic", eyebrow: "Alyssa's Guide to Witchcraft" });
@@ -126,7 +129,7 @@ function field(label, value) {
 
 function festivalsHTML(list) {
   if (!list || !list.length) return '';
-  return `<p class="field" style="margin-bottom:2px"><b>Festivals:</b></p><ul class="fest">${list.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
+  return `<p class="field" style="margin-bottom:2px"><b>Festivals:</b></p><ul class="fest">${list.map(f => `<li>${f.href ? `<a href="${f.href}">${esc(f.text)}</a>` : esc(f.text)}</li>`).join('')}</ul>`;
 }
 
 function deityHTML(g) {
@@ -150,7 +153,7 @@ function deityHTML(g) {
         ${field('Symbols', g.symbols)}
         ${field('Plants', g.plants)}
         ${field('Day and planet', g.day)}
-        ${festivalsHTML(g.festivals)}
+        ${festivalsHTML(FestivalLines.forDeity(g.name, g.festivals))}
         ${sphereNote}
         ${note}
       </div>

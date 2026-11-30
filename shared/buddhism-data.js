@@ -44,7 +44,6 @@
         title: "My notes",
         blocks: [
           { type: "note", label: "The Four Noble Truths", paras: [
-            "Right View (or Understanding): comprehending the Four Noble Truths and the nature of reality.",
             "The Truth of Suffering: Life inherently includes suffering, dissatisfaction, and impermanence, even in moments of happiness.",
             "The Truth of the Cause of Suffering: This suffering arises from craving, attachment, and desire for things to be different or permanent.",
             "The Truth of the Cessation of Suffering: It is possible to end suffering by eliminating craving and attachment, leading to Nirvana.",

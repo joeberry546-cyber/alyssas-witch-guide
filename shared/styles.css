@@ -356,3 +356,7 @@ table.ref-table tr.current-row { background: rgba(201,138,148,0.25); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Festival lines on deity pages link to the Festival Calendar */
+.fest a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
+.fest a:hover { color: var(--pine); text-decoration-style: solid; }
