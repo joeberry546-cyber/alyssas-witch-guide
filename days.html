@@ -33,6 +33,7 @@
   .video-link { color: var(--teal); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--teal); }
   .credit { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--ivory-dim); }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -126,7 +127,7 @@ function selectDay(i, fromStar) {
     <div class="dfield"><span class="k">Spell</span><span class="v quote">“${d.spell}”</span></div>
     <div class="dfield"><span class="k">Sigil idea</span><span class="v">${d.sigil}</span></div>
     <div class="dfield"><span class="k">Affirmation</span><span class="v quote">“${d.affirmation}”</span></div>
-    <div class="dfield"><span class="k">Ritual video</span><span class="v"><a class="video-link" href="${d.video}" target="_blank" rel="noopener">Watch the ${d.title} ritual ↗</a></span></div>
+    <div class="dfield"><span class="k">Ritual video</span><span class="v"><a class="video-link" href="${siteHref(d.video)}" target="_blank" rel="noopener">Watch the ${d.title} ritual ↗</a></span></div>
     <p class="small muted credit">Source: ${DaysData.SOURCE}</p>
   `;
   if (fromStar) setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);

@@ -28,6 +28,7 @@
   table.ref-table td.planet-cell { white-space:nowrap; }
   .glyph-lg { font-size: 1.05rem; margin-right: 4px; }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -215,8 +216,8 @@ function render() {
     const path = document.createElementNS(NS, 'path');
     path.setAttribute('d', annulusPath(R_INNER, R_OUTER, a0, a1));
     let fill;
-    if (h.isDay) fill = isPast ? '#D8CFA8' : '#F1EAD3';
-    else fill = isPast ? '#0E1F16' : '#1F3B2C';
+    if (h.isDay) fill = isPast ? 'var(--sand)' : 'var(--paper-2)';
+    else fill = isPast ? '#0E1F16' : 'var(--pine)';
     path.setAttribute('fill', fill);
     path.setAttribute('class', 'hour-wedge' + (isCurrent ? ' current' : ''));
     svg.appendChild(path);

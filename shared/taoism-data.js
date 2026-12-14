@@ -9,7 +9,7 @@
     ],
 
     related: [
-      { href: "buddhism.html", label: "Buddhism", desc: "Another Eastern path, and Taoism’s long neighbor in China." },
+      { href: "traditions/buddhism.html", label: "Buddhism", desc: "Another Eastern path, and Taoism’s long neighbor in China." },
       { href: "alchemy.html", label: "Alchemy", desc: "Taoism’s “internal alchemy” has a different aim." }
     ],
 
@@ -51,7 +51,7 @@
       { label: "Tao Te Ching (Wikipedia)", href: "https://en.wikipedia.org/wiki/Tao_Te_Ching" },
       { label: "Zhuangzi (Wikipedia)", href: "https://en.wikipedia.org/wiki/Zhuangzi_(book)" },
       { label: "Daoism (Stanford Encyclopedia of Philosophy)", href: "https://plato.stanford.edu/entries/daoism/" },
-      { label: "Buddhism", href: "buddhism.html" },
+      { label: "Buddhism", href: "traditions/buddhism.html" },
       { label: "Alchemy", href: "alchemy.html" }
     ],
 

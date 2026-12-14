@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "hermeticism.html", label: "Hermeticism", desc: "The older tradition the book draws on." },
-      { href: "emerald-tablet.html", label: "The Emerald Tablet", desc: "Where “as above, so below” comes from." }
+      { href: "traditions/hermeticism.html", label: "Hermeticism", desc: "The older tradition the book draws on." },
+      { href: "traditions/emerald-tablet.html", label: "The Emerald Tablet", desc: "Where “as above, so below” comes from." }
     ],
 
     sections: [
@@ -111,8 +111,8 @@
     reading: [
       { label: "The Kybalion (Wikipedia)", href: "https://en.wikipedia.org/wiki/The_Kybalion" },
       { label: "William Walker Atkinson (Wikipedia)", href: "https://en.wikipedia.org/wiki/William_Walker_Atkinson" },
-      { label: "Hermeticism", href: "hermeticism.html" },
-      { label: "The Emerald Tablet", href: "emerald-tablet.html" }
+      { label: "Hermeticism", href: "traditions/hermeticism.html" },
+      { label: "The Emerald Tablet", href: "traditions/emerald-tablet.html" }
     ],
 
     sourceNote: "History and scholarly view drawn from Wikipedia’s Kybalion article, which cites Nicholas Chapel. The book itself is in the public domain."

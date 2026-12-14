@@ -9,9 +9,9 @@
     ],
 
     related: [
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Where Crowley learned ceremonial magic." },
-      { href: "wicca.html", label: "Wicca", desc: "Gardner borrowed from Crowley’s writings." },
-      { href: "kabbalah.html", label: "Kabbalah", desc: "The Tree of Life runs through Crowley’s system." }
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Where Crowley learned ceremonial magic." },
+      { href: "traditions/wicca.html", label: "Wicca", desc: "Gardner borrowed from Crowley’s writings." },
+      { href: "traditions/kabbalah.html", label: "Kabbalah", desc: "The Tree of Life runs through Crowley’s system." }
     ],
 
     sections: [
@@ -51,8 +51,8 @@
       { label: "Aleister Crowley (Wikipedia)", href: "https://en.wikipedia.org/wiki/Aleister_Crowley" },
       { label: "The Book of the Law (Wikipedia)", href: "https://en.wikipedia.org/wiki/The_Book_of_the_Law" },
       { label: "Ordo Templi Orientis (Wikipedia)", href: "https://en.wikipedia.org/wiki/Ordo_Templi_Orientis" },
-      { label: "Hermetic Order of the Golden Dawn", href: "golden-dawn.html" },
-      { label: "Wicca", href: "wicca.html" }
+      { label: "Hermetic Order of the Golden Dawn", href: "traditions/golden-dawn.html" },
+      { label: "Wicca", href: "traditions/wicca.html" }
     ],
 
     books: [

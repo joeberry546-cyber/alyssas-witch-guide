@@ -9,7 +9,7 @@
     ],
 
     related: [
-      { href: "epicureanism.html", label: "Epicureanism", desc: "The great rival school, with a very different answer." }
+      { href: "traditions/epicureanism.html", label: "Epicureanism", desc: "The great rival school, with a very different answer." }
     ],
 
     sections: [
@@ -62,7 +62,7 @@
       { label: "Epictetus (Wikipedia)", href: "https://en.wikipedia.org/wiki/Epictetus" },
       { label: "Stoicism (Stanford Encyclopedia of Philosophy)", href: "https://plato.stanford.edu/entries/stoicism/" },
       { label: "Modern Stoicism", href: "https://modernstoicism.com/" },
-      { label: "Epicureanism", href: "epicureanism.html" }
+      { label: "Epicureanism", href: "traditions/epicureanism.html" }
     ],
 
     books: [

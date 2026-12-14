@@ -39,6 +39,7 @@
   .aspect-symbol { font-size:1.4rem; color: var(--gold); width: 30px; text-align:center; flex-shrink:0; }
   .aspect-row .title { font-family: var(--font-display); font-weight:600; color:var(--pine); }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -139,7 +140,7 @@ AstrologyData.SIGNS.forEach((s, i) => {
 // Zodiac wheel (turns with the Sun's real ecliptic longitude)
 const ZNS = "http://www.w3.org/2000/svg";
 const ZCX = 150, ZCY = 150, Z_OUTER = 136, Z_INNER = 50, Z_GLYPH = 118, Z_DATES = 88;
-const ELEMENT_COLORS = { Fire: '#E6B877', Earth: '#A9B48C', Air: '#EFE8D2', Water: '#7FAEA9' };
+const ELEMENT_COLORS = { Fire: '#E6B877', Earth: 'var(--moss-soft)', Air: 'var(--paper-3)', Water: '#7FAEA9' };
 
 function zpt(r, deg) {
   const rad = deg * Math.PI / 180;

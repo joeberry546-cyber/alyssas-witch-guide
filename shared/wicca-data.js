@@ -9,10 +9,10 @@
     ],
 
     related: [
-      { href: "neopaganism.html", label: "Neopaganism", desc: "The wider family of modern pagan religions." },
+      { href: "traditions/neopaganism.html", label: "Neopaganism", desc: "The wider family of modern pagan religions." },
       { href: "wheel.html", label: "Wheel of the Year", desc: "The eight sabbats Wiccans celebrate." },
-      { href: "thelema.html", label: "Thelema", desc: "One of Wicca’s sources." },
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Another source, through its ritual." }
+      { href: "traditions/thelema.html", label: "Thelema", desc: "One of Wicca’s sources." },
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Another source, through its ritual." }
     ],
 
     sections: [
@@ -49,7 +49,7 @@
       { label: "Gerald Gardner (Wikipedia)", href: "https://en.wikipedia.org/wiki/Gerald_Gardner_(Wiccan)" },
       { label: "Doreen Valiente (Wikipedia)", href: "https://en.wikipedia.org/wiki/Doreen_Valiente" },
       { label: "Covenant of the Goddess", href: "https://www.cog.org/" },
-      { label: "Neopaganism", href: "neopaganism.html" },
+      { label: "Neopaganism", href: "traditions/neopaganism.html" },
       { label: "Wheel of the Year", href: "wheel.html" }
     ],
 

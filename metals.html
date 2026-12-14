@@ -31,9 +31,15 @@
   .metal-detail .see-also, .metal-detail .src { font-size: 0.8rem; color: var(--ink-soft); margin-top: 12px; }
   .metal-detail a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
   .metal-detail a:hover { color: var(--pine); text-decoration-style: solid; }
+  details.order-note { margin-top: 14px; border: 1px solid var(--moss-soft); border-radius: 10px; background: var(--ivory-dim); padding: 10px 14px; }
+  details.order-note summary { cursor: pointer; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--pine); }
+  details.order-note p { margin: 8px 0 0; font-size: 0.88rem; }
+  details.order-note .src { font-size: 0.8rem; color: var(--ink-soft); }
+  details.order-note a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
   .sources-card a { color: var(--teal); text-decoration: underline dotted; text-underline-offset: 3px; }
   .sources-card li { margin-bottom: 4px; }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -81,10 +87,10 @@ function showMetal(m, tile) {
   pills.push(`<span class="pill">${esc(m.element)}</span>`);
   if (m.group === 'modern') pills.push(`<span class="pill teal">Modern association</span>`);
 
-  const links = m.links.map(l => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ');
+  const links = m.links.map(l => `<a href="${siteHref(l.href)}">${esc(l.label)}</a>`).join(' · ');
   const srcs = (m.sources || []).map(id => {
     const s = D.SOURCES[id];
-    return s.href ? `<a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
+    return s.href ? `<a href="${siteHref(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
   }).join('; ');
 
   box.innerHTML = `
@@ -116,6 +122,14 @@ D.GROUPS.forEach(g => {
   box.className = 'card rose-accent metal-detail';
   wrap.appendChild(box);
   detailBoxes[g.id] = box;
+  if (g.id === 'seven') {
+    const n = D.ORDER_NOTE;
+    const det = document.createElement('details');
+    det.className = 'order-note';
+    const src = n.sources.map(id => `<a href="${siteHref(D.SOURCES[id].href)}" target="_blank" rel="noopener">${esc(D.SOURCES[id].label)}</a>`).join('; ');
+    det.innerHTML = `<summary>${esc(n.title)}</summary>` + n.paragraphs.map(t => `<p>${esc(t)}</p>`).join('') + `<p class="src">Sources: ${src}</p>`;
+    wrap.appendChild(det);
+  }
 
   if (g.id === 'seven') grid.classList.add('path');
   D.METALS.filter(m => m.group === g.id).forEach((m, i, arr) => {
@@ -138,7 +152,7 @@ D.GROUPS.forEach(g => {
 const list = document.getElementById('sourceList');
 Object.values(D.SOURCES).forEach(s => {
   const li = document.createElement('li');
-  li.innerHTML = s.href ? `<a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
+  li.innerHTML = s.href ? `<a href="${siteHref(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label);
   list.appendChild(li);
 });
 

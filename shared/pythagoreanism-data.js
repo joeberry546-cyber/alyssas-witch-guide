@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "neoplatonism.html", label: "Neoplatonism", desc: "Where Pythagorean ideas were carried forward." },
-      { href: "emerald-tablet.html", label: "The Emerald Tablet", desc: "The four elements in the Tetractys." }
+      { href: "traditions/neoplatonism.html", label: "Neoplatonism", desc: "Where Pythagorean ideas were carried forward." },
+      { href: "traditions/emerald-tablet.html", label: "The Emerald Tablet", desc: "The four elements in the Tetractys." }
     ],
 
     sections: [
@@ -65,8 +65,8 @@
       { label: "Pythagoras (Wikipedia)", href: "https://en.wikipedia.org/wiki/Pythagoras" },
       { label: "Tetractys (Wikipedia)", href: "https://en.wikipedia.org/wiki/Tetractys" },
       { label: "Pythagoras (Stanford Encyclopedia of Philosophy)", href: "https://plato.stanford.edu/entries/pythagoras/" },
-      { label: "Neoplatonism", href: "neoplatonism.html" },
-      { label: "The Emerald Tablet", href: "emerald-tablet.html" }
+      { label: "Neoplatonism", href: "traditions/neoplatonism.html" },
+      { label: "The Emerald Tablet", href: "traditions/emerald-tablet.html" }
     ],
 
     books: [

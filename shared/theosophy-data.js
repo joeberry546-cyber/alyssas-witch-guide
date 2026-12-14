@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "neoplatonism.html", label: "Neoplatonism", desc: "A major source of Theosophy’s emanation cosmology." },
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "A contemporary, with overlapping members and ideas." }
+      { href: "traditions/neoplatonism.html", label: "Neoplatonism", desc: "A major source of Theosophy’s emanation cosmology." },
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "A contemporary, with overlapping members and ideas." }
     ],
 
     sections: [
@@ -48,7 +48,7 @@
       { label: "Theosophical Society (Wikipedia)", href: "https://en.wikipedia.org/wiki/Theosophical_Society" },
       { label: "Theosophical Society in America", href: "https://www.theosophical.org/" },
       { label: "Theosophical Society, Adyar (international headquarters)", href: "https://www.ts-adyar.org/" },
-      { label: "Neoplatonism", href: "neoplatonism.html" }
+      { label: "Neoplatonism", href: "traditions/neoplatonism.html" }
     ],
 
     books: [

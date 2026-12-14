@@ -24,7 +24,7 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--pine);
+    background: var(--button-bg);
     color: var(--ivory);
     font-family: var(--font-display);
     font-weight: 700;
@@ -81,7 +81,7 @@
   .callout {
     margin: 8px 0 6px;
     padding: 14px 14px 8px;
-    background: #FFFDF6;
+    background: var(--surface);
     border: 1px solid var(--teal);
     border-radius: 12px;
   }
@@ -96,7 +96,7 @@
     padding: 0 14px;
     border: 1px solid var(--moss);
     border-radius: 999px;
-    background: #FFFDF6;
+    background: var(--surface);
     color: var(--pine);
     font-family: var(--font-display);
     font-weight: 600;
@@ -140,7 +140,7 @@
     margin: 0;
     border: 1.5px solid var(--moss);
     border-radius: 8px;
-    background: #FFFDF6;
+    background: var(--surface);
     cursor: pointer;
   }
   .check input::after {
@@ -153,7 +153,7 @@
     transform: rotate(-45deg) scale(0);
     transition: transform 0.12s ease;
   }
-  .check input:checked { background: var(--pine); border-color: var(--pine); }
+  .check input:checked { background: var(--button-bg); border-color: var(--pine); }
   .check input:checked::after { transform: rotate(-45deg) scale(1); }
   .check input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -175,6 +175,7 @@
   }
   .check.done .label { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--moss); text-decoration-thickness: 1.5px; }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">

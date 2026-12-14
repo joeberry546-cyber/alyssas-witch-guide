@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "emerald-tablet.html", label: "The Emerald Tablet", desc: "The short, cryptic text at the root of alchemy." },
-      { href: "kybalion.html", label: "The Kybalion", desc: "The seven principles, and where they really come from." }
+      { href: "traditions/emerald-tablet.html", label: "The Emerald Tablet", desc: "The short, cryptic text at the root of alchemy." },
+      { href: "traditions/kybalion.html", label: "The Kybalion", desc: "The seven principles, and where they really come from." }
     ],
 
     sections: [
@@ -54,8 +54,8 @@
       { label: "Hermeticism (Wikipedia)", href: "https://en.wikipedia.org/wiki/Hermeticism" },
       { label: "Corpus Hermeticum (Wikipedia)", href: "https://en.wikipedia.org/wiki/Corpus_Hermeticum" },
       { label: "Hermes Trismegistus (Wikipedia)", href: "https://en.wikipedia.org/wiki/Hermes_Trismegistus" },
-      { label: "The Emerald Tablet", href: "emerald-tablet.html" },
-      { label: "The Kybalion", href: "kybalion.html" },
+      { label: "The Emerald Tablet", href: "traditions/emerald-tablet.html" },
+      { label: "The Kybalion", href: "traditions/kybalion.html" },
       { label: "Alchemy", href: "alchemy.html" }
     ],
 

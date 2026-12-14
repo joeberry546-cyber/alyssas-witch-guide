@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "rosicrucians.html", label: "Rosicrucians", desc: "Rosicrucian-inspired rites entered Masonry." },
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Founded by three Freemasons." }
+      { href: "traditions/rosicrucians.html", label: "Rosicrucians", desc: "Rosicrucian-inspired rites entered Masonry." },
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Founded by three Freemasons." }
     ],
 
     sections: [
@@ -48,8 +48,8 @@
       { label: "Freemasonry (Wikipedia)", href: "https://en.wikipedia.org/wiki/Freemasonry" },
       { label: "Prince Hall Freemasonry (Wikipedia)", href: "https://en.wikipedia.org/wiki/Prince_Hall_Freemasonry" },
       { label: "United Grand Lodge of England", href: "https://www.ugle.org.uk/" },
-      { label: "Rosicrucians", href: "rosicrucians.html" },
-      { label: "Hermetic Order of the Golden Dawn", href: "golden-dawn.html" }
+      { label: "Rosicrucians", href: "traditions/rosicrucians.html" },
+      { label: "Hermetic Order of the Golden Dawn", href: "traditions/golden-dawn.html" }
     ],
 
     sourceNote: "History and core ideas drawn from Wikipedia’s article on Freemasonry."

@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "hermeticism.html", label: "Hermeticism", desc: "The tradition the Tablet belongs to." },
-      { href: "kybalion.html", label: "The Kybalion", desc: "A 1908 summary of Hermetic ideas." },
+      { href: "traditions/hermeticism.html", label: "Hermeticism", desc: "The tradition the Tablet belongs to." },
+      { href: "traditions/kybalion.html", label: "The Kybalion", desc: "A 1908 summary of Hermetic ideas." },
       { href: "alchemy.html", label: "Alchemy", desc: "The four stages of transmutation." }
     ],
 
@@ -82,7 +82,7 @@
       { label: "Newton’s translation (The Newton Project)", href: "https://www.newtonproject.ox.ac.uk/catalogue/record/ALCH00017" },
       { label: "The Emerald Tablet of Hermes Trismegistus (University of Oxford)", href: "https://www.cabinet.ox.ac.uk/node/3386" },
       { label: "Multiple translations (Sacred Texts)", href: "https://sacred-texts.com/alc/emerald.htm" },
-      { label: "Hermeticism", href: "hermeticism.html" }
+      { label: "Hermeticism", href: "traditions/hermeticism.html" }
     ],
 
     sourceNote: "History drawn from Wikipedia’s Emerald Tablet article. Text is Newton’s translation, which is in the public domain."

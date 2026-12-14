@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "freemasonry.html", label: "Freemasonry", desc: "Absorbed Rosicrucian degrees and symbols." },
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Grew out of a Rosicrucian society." },
+      { href: "traditions/freemasonry.html", label: "Freemasonry", desc: "Absorbed Rosicrucian degrees and symbols." },
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Grew out of a Rosicrucian society." },
       { href: "alchemy.html", label: "Alchemy", desc: "Read symbolically in the manifestos." }
     ],
 
@@ -48,8 +48,8 @@
       { label: "Fama Fraternitatis (Wikipedia)", href: "https://en.wikipedia.org/wiki/Fama_Fraternitatis" },
       { label: "Christian Rosenkreuz (Wikipedia)", href: "https://en.wikipedia.org/wiki/Christian_Rosenkreuz" },
       { label: "AMORC (rosicrucian.org)", href: "https://www.rosicrucian.org/" },
-      { label: "Freemasonry", href: "freemasonry.html" },
-      { label: "Hermetic Order of the Golden Dawn", href: "golden-dawn.html" }
+      { label: "Freemasonry", href: "traditions/freemasonry.html" },
+      { label: "Hermetic Order of the Golden Dawn", href: "traditions/golden-dawn.html" }
     ],
 
     books: [

@@ -9,9 +9,9 @@
     ],
 
     related: [
-      { href: "neoplatonism.html", label: "Neoplatonism", desc: "Its emanation pattern echoes through Kabbalah." },
-      { href: "pythagoreanism.html", label: "Pythagoreanism", desc: "Number mysticism, from the Tetractys to gematria." },
-      { href: "golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Where the Tree of Life became a magical map." }
+      { href: "traditions/neoplatonism.html", label: "Neoplatonism", desc: "Its emanation pattern echoes through Kabbalah." },
+      { href: "traditions/pythagoreanism.html", label: "Pythagoreanism", desc: "Number mysticism, from the Tetractys to gematria." },
+      { href: "traditions/golden-dawn.html", label: "Hermetic Order of the Golden Dawn", desc: "Where the Tree of Life became a magical map." }
     ],
 
     sections: [
@@ -69,8 +69,8 @@
       { label: "Zohar (Wikipedia)", href: "https://en.wikipedia.org/wiki/Zohar" },
       { label: "Isaac Luria (Wikipedia)", href: "https://en.wikipedia.org/wiki/Isaac_Luria" },
       { label: "Hermetic Qabalah (Wikipedia)", href: "https://en.wikipedia.org/wiki/Hermetic_Qabalah" },
-      { label: "Neoplatonism", href: "neoplatonism.html" },
-      { label: "Hermetic Order of the Golden Dawn", href: "golden-dawn.html" }
+      { label: "Neoplatonism", href: "traditions/neoplatonism.html" },
+      { label: "Hermetic Order of the Golden Dawn", href: "traditions/golden-dawn.html" }
     ],
 
     books: [

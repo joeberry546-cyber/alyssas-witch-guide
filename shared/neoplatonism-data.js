@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "pythagoreanism.html", label: "Pythagoreanism", desc: "One of the older streams Neoplatonism gathered up." },
-      { href: "hermeticism.html", label: "Hermeticism", desc: "Revived alongside Neoplatonism in Renaissance Florence." }
+      { href: "traditions/pythagoreanism.html", label: "Pythagoreanism", desc: "One of the older streams Neoplatonism gathered up." },
+      { href: "traditions/hermeticism.html", label: "Hermeticism", desc: "Revived alongside Neoplatonism in Renaissance Florence." }
     ],
 
     sections: [
@@ -48,8 +48,8 @@
       { label: "Iamblichus (Wikipedia)", href: "https://en.wikipedia.org/wiki/Iamblichus" },
       { label: "Plotinus (Stanford Encyclopedia of Philosophy)", href: "https://plato.stanford.edu/entries/plotinus/" },
       { label: "Neo-Platonism (Internet Encyclopedia of Philosophy)", href: "https://iep.utm.edu/neoplato/" },
-      { label: "Pythagoreanism", href: "pythagoreanism.html" },
-      { label: "Hermeticism", href: "hermeticism.html" }
+      { label: "Pythagoreanism", href: "traditions/pythagoreanism.html" },
+      { label: "Hermeticism", href: "traditions/hermeticism.html" }
     ],
 
     books: [

@@ -4,6 +4,16 @@
 (function (global) {
   const INTRO = "For most of history only seven metals were known, and each was matched to one of the seven classical planets. Alchemists arranged them as a ladder by planetary sphere, from heavy, dull lead (Saturn, the farthest) inward to silver (the Moon, the nearest), with untarnishing gold (the Sun) at the center. Follow the arrows to walk it. Alloys and newer metals came later, so their associations are more personal and vary from source to source.";
 
+  const ORDER_NOTE = {
+    title: "A note on the order",
+    paragraphs: [
+      "The tiles follow the order of the planetary spheres, from Saturn, the farthest, to the Moon, the nearest. This is the sequence most sources number, and it puts gold, the Sun's metal, at the center.",
+      "You will also see \"lead to gold\" described as an ascent of purification, from the dullest metal to the most perfect. The sources I read don't agree on the steps in between, and one that describes the ladder this way still numbers it in sphere order, ending at silver. So I treat lead to gold as a story about the Great Work, not as a separate order for the tiles.",
+      "Nick Kollerstrom ranks the metals by physical qualities such as luster, resonance, and conductivity, and gets the exact reverse: silver, mercury, copper, gold, iron, tin, lead. That also matches the planets' speeds across the sky, from the Moon to Saturn. Read it back to front and it is the same ladder the tiles show."
+    ],
+    sources: ["kollerstrom", "aurum"]
+  };
+
   const SOURCES = {
     kollerstrom: { label: "Kollerstrom, The Sevenfold Pattern", href: "https://alchemywebsite.com/kollerstrom_sevenfold.html" },
     getty: { label: "Getty, Art of Alchemy symbols", href: "https://www.getty.edu/research/exhibitions_events/exhibitions/alchemy/AoA_symbols.pdf" },
@@ -19,8 +29,8 @@
 
   const L_DAYS = { label: "Days of the Week", href: "days.html" };
   const L_ASTRO = { label: "Astrology", href: "astrology.html" };
-  const L_GREEK = { label: "Greek and Roman deities", href: "greek-roman.html" };
-  const L_NORSE = { label: "Norse deities", href: "norse.html" };
+  const L_GREEK = { label: "Greek and Roman deities", href: "deities/greek-roman.html" };
+  const L_NORSE = { label: "Norse deities", href: "deities/norse.html" };
   const L_ALCH = { label: "Alchemy", href: "alchemy.html" };
 
   const GROUPS = [
@@ -145,5 +155,5 @@
   // fix: add the one source referenced for silver
   SOURCES.otherworldly = { label: "Otherworldly Oracle: Magical Metals", href: "https://otherworldlyoracle.com/magical-metals" };
 
-  global.MetalsData = { INTRO, SOURCES, GROUPS, METALS };
+  global.MetalsData = { INTRO, ORDER_NOTE, SOURCES, GROUPS, METALS };
 })(window);

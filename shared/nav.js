@@ -1,6 +1,32 @@
 // Shared header + nav drawer, injected into every page.
 // Usage: call initNav({ page: 'wheel', title: 'Wheel of the Year', eyebrow: '' })
 (function () {
+  // Works out where the site root is from this script's own address,
+  // so links work from any folder depth.
+  const SELF = document.currentScript ? document.currentScript.src : '';
+  const ROOT = SELF ? new URL('../', SELF).href : new URL('./', location.href).href;
+  window.siteHref = function (h) {
+    if (!h || /^([a-z]+:|#|\/\/)/i.test(h)) return h;
+    return new URL(h, ROOT).href;
+  };
+  // Where the Back button goes for pages inside a hub.
+  const PARENT = {
+    athena: { href: 'deities/primary.html', label: 'Primary Deities' },
+    brigid: { href: 'deities/primary.html', label: 'Primary Deities' },
+    freya: { href: 'deities/primary.html', label: 'Primary Deities' },
+    'greek-roman': { href: 'deities/pantheons.html', label: 'Pantheons' },
+    norse: { href: 'deities/pantheons.html', label: 'Pantheons' },
+    celtic: { href: 'deities/pantheons.html', label: 'Pantheons' },
+    'other-pantheons': { href: 'deities/pantheons.html', label: 'Pantheons' },
+    primary: { href: 'index.html', label: 'Home' },
+    pantheons: { href: 'index.html', label: 'Home' },
+    traditions: { href: 'index.html', label: 'Home' },
+  };
+  ['wicca','neopaganism','hermeticism','kybalion','emerald-tablet','kabbalah','golden-dawn',
+   'rosicrucians','freemasonry','gnosticism','neoplatonism','pythagoreanism','taoism',
+   'buddhism','stoicism','epicureanism','thelema','theosophy'].forEach(id => {
+    PARENT[id] = { href: 'traditions/index.html', label: 'Traditions' };
+  });
   const PAGES = [
     { id: 'home', href: 'index.html', label: 'Home', glyph: '⌂' },
     { id: 'wheel', href: 'wheel.html', label: 'Wheel of the Year', glyph: '☸' },
@@ -21,34 +47,13 @@
     { id: 'principles', href: 'principles.html', label: 'Principles', glyph: '◈' },
     { id: 'spells', href: 'spells.html', label: 'Spells', glyph: '✒' },
     { id: 'runes', href: 'runes.html', label: 'Runes', glyph: 'ᚠ' },
-    { id: 'athena', href: 'athena.html', label: 'Athena', glyph: '⛨' },
-    { id: 'brigid', href: 'brigid.html', label: 'Brigid', glyph: '☼' },
-    { id: 'freya', href: 'freya.html', label: 'Freya', glyph: '❦' },
-    { id: 'greek-roman', href: 'greek-roman.html', label: 'Greek and Roman', glyph: 'Ω' },
-    { id: 'norse', href: 'norse.html', label: 'Norse', glyph: 'ᛟ' },
-    { id: 'celtic', href: 'celtic.html', label: 'Celtic', glyph: '☘' },
-    { id: 'other-pantheons', href: 'other-pantheons.html', label: 'Other Pantheons', glyph: '☥' },
-    { id: 'pythagoreanism', href: 'pythagoreanism.html', label: 'Pythagoreanism', glyph: '⊛' },
-    { id: 'taoism', href: 'taoism.html', label: 'Taoism', glyph: '⊛' },
-    { id: 'buddhism', href: 'buddhism.html', label: 'Buddhism', glyph: '⊛' },
-    { id: 'epicureanism', href: 'epicureanism.html', label: 'Epicureanism', glyph: '⊛' },
-    { id: 'stoicism', href: 'stoicism.html', label: 'Stoicism', glyph: '⊛' },
-    { id: 'gnosticism', href: 'gnosticism.html', label: 'Gnosticism', glyph: '⊛' },
-    { id: 'neoplatonism', href: 'neoplatonism.html', label: 'Neoplatonism', glyph: '⊛' },
-    { id: 'hermeticism', href: 'hermeticism.html', label: 'Hermeticism', glyph: '⊛' },
-    { id: 'emerald-tablet', href: 'emerald-tablet.html', label: 'The Emerald Tablet', glyph: '⊛' },
-    { id: 'kybalion', href: 'kybalion.html', label: 'The Kybalion', glyph: '⊛' },
-    { id: 'kabbalah', href: 'kabbalah.html', label: 'Kabbalah', glyph: '⊛' },
-    { id: 'rosicrucians', href: 'rosicrucians.html', label: 'Rosicrucians', glyph: '⊛' },
-    { id: 'freemasonry', href: 'freemasonry.html', label: 'Freemasonry', glyph: '⊛' },
-    { id: 'theosophy', href: 'theosophy.html', label: 'Theosophy', glyph: '⊛' },
-    { id: 'golden-dawn', href: 'golden-dawn.html', label: 'Golden Dawn', glyph: '⊛' },
-    { id: 'thelema', href: 'thelema.html', label: 'Thelema', glyph: '⊛' },
-    { id: 'wicca', href: 'wicca.html', label: 'Wicca', glyph: '⊛' },
-    { id: 'neopaganism', href: 'neopaganism.html', label: 'Neopaganism', glyph: '⊛' }
   ];
 
   window.initNav = function ({ page, title, eyebrow }) {
+    const up = PARENT[page];
+    const backBtn = up
+      ? `<a class="nav-btn" href="${siteHref(up.href)}">← ${up.label}</a>`
+      : `<a class="nav-btn" href="#" onclick="if (history.length > 1) { history.back(); } else { location.href = siteHref('index.html'); } return false;">← Back</a>`;
     const header = document.createElement('header');
     header.className = 'app-header';
     header.innerHTML = `
@@ -66,6 +71,10 @@
         ${eyebrow ? `<span class="page-eyebrow">${eyebrow}</span>` : ''}
         <h1>${title}</h1>
       </div>
+      <nav class="nav-actions" aria-label="Site navigation">
+        ${backBtn}
+        ${page === 'home' ? '' : `<a class="nav-btn" href="${siteHref('index.html')}">⌂ Home</a>`}
+      </nav>
     `;
 
     const scrim = document.createElement('div');
@@ -77,7 +86,7 @@
     drawer.id = 'navDrawer';
     drawer.innerHTML = `
       <div class="drawer-title">Alyssa's Guide <span class="title-accent">to</span> Witchcraft</div>
-      ${PAGES.map(p => `<a href="${p.href}" class="${p.id === page ? 'active' : ''}"><span class="glyph">${p.glyph}</span>${p.label}</a>`).join('')}
+      ${PAGES.map(p => `<a href="${siteHref(p.href)}" class="${p.id === page ? 'active' : ''}"><span class="glyph">${p.glyph}</span>${p.label}</a>`).join('')}
     `;
 
     document.body.prepend(drawer);

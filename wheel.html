@@ -24,6 +24,7 @@
   .detail-card.open { display: block; }
   .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -125,7 +126,7 @@ function buildWheel() {
 
   const svg = document.getElementById('wheelSvg');
   svg.innerHTML = '';
-  const colorA = '#E8E0C9', colorB = '#C7CFAE';
+  const colorA = 'var(--ivory-dim)', colorB = 'var(--sage)';
 
   WheelData.ORDER.forEach((id, i) => {
     const base0 = i * 45, base1 = base0 + 45;
@@ -165,7 +166,7 @@ function buildWheel() {
     const box = document.createElementNS(NS, 'path');
     box.setAttribute('d', annulusPath(R_MONTH_IN, R_MONTH_OUT, eff0, eff1));
     box.setAttribute('class', 'month-box' + (isCur ? ' current' : ''));
-    box.setAttribute('fill', isCur ? 'var(--rose)' : (m % 2 === 0 ? '#F3EEDD' : '#D9DEC3'));
+    box.setAttribute('fill', isCur ? 'var(--rose)' : (m % 2 === 0 ? 'var(--paper)' : 'var(--sage-pale)'));
     svg.appendChild(box);
 
     const [sx, sy] = pt(R_MONTH_TEXT, eff0), [ex, ey] = pt(R_MONTH_TEXT, eff1);

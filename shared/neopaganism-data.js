@@ -9,11 +9,11 @@
     ],
 
     related: [
-      { href: "wicca.html", label: "Wicca", desc: "The best known modern pagan religion." },
+      { href: "traditions/wicca.html", label: "Wicca", desc: "The best known modern pagan religion." },
       { href: "wheel.html", label: "Wheel of the Year", desc: "The calendar shared by Wicca and Druidry." },
-      { href: "greek-roman.html", label: "Greek and Roman", desc: "Pantheons that reconstructionists revive." },
-      { href: "norse.html", label: "Norse", desc: "Heathenry draws on these gods." },
-      { href: "celtic.html", label: "Celtic", desc: "A source for Druidry and Celtic paganism." }
+      { href: "deities/greek-roman.html", label: "Greek and Roman", desc: "Pantheons that reconstructionists revive." },
+      { href: "deities/norse.html", label: "Norse", desc: "Heathenry draws on these gods." },
+      { href: "deities/celtic.html", label: "Celtic", desc: "A source for Druidry and Celtic paganism." }
     ],
 
     sections: [
@@ -48,7 +48,7 @@
       { label: "Wicca (Wikipedia)", href: "https://en.wikipedia.org/wiki/Wicca" },
       { label: "Heathenry (Wikipedia)", href: "https://en.wikipedia.org/wiki/Heathenry_(new_religious_movement)" },
       { label: "Druidry (Wikipedia)", href: "https://en.wikipedia.org/wiki/Modern_Druidry" },
-      { label: "Wicca", href: "wicca.html" },
+      { label: "Wicca", href: "traditions/wicca.html" },
       { label: "Wheel of the Year", href: "wheel.html" }
     ],
 

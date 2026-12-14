@@ -46,8 +46,8 @@
     { label: "Alchemy (Wikipedia)", href: "https://en.wikipedia.org/wiki/Alchemy" },
     { label: "The Great Work (Wikipedia)", href: "https://en.wikipedia.org/wiki/Magnum_opus_(alchemy)" },
     { label: "Nicolas Flamel (Wikipedia)", href: "https://en.wikipedia.org/wiki/Nicolas_Flamel" },
-    { label: "Hermeticism", href: "hermeticism.html" },
-    { label: "The Emerald Tablet", href: "emerald-tablet.html" }
+    { label: "Hermeticism", href: "traditions/hermeticism.html" },
+    { label: "The Emerald Tablet", href: "traditions/emerald-tablet.html" }
   ];
 
   global.AlchemyData = { INTRO, MATTER_AND_SOUL, STAGES, READING };

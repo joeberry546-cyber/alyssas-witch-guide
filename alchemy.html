@@ -22,8 +22,8 @@
     font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1;
     border: 2px solid transparent;
   }
-  .node.black  { background: #1C1A18; color: var(--ivory); }
-  .node.white  { background: #FFFDF6; color: var(--pine); border-color: var(--pine); }
+  .node.black  { background: var(--ink); color: var(--ivory); }
+  .node.white  { background: var(--surface); color: var(--pine); border-color: var(--pine); }
   .node.yellow { background: var(--gold); color: var(--pine-deep); }
   .node.red    { background: #C8372D; color: var(--ivory); }
   .rail .line { flex: 1 1 auto; width: 2px; margin: 4px 0; background: var(--moss-soft); border-radius: 1px; }
@@ -59,12 +59,13 @@
   .links { display: flex; flex-direction: column; gap: 8px; }
   a.pill-link {
     display: flex; align-items: center; min-height: 44px; padding: 0 16px;
-    border: 1px solid var(--moss); border-radius: 999px; background: #FFFDF6;
+    border: 1px solid var(--moss); border-radius: 999px; background: var(--surface);
     color: var(--pine); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; text-decoration: none;
   }
   a.pill-link:active { background: var(--ivory-dim); }
   a.pill-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 </style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="app-shell">

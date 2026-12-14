@@ -9,9 +9,9 @@
     ],
 
     related: [
-      { href: "taoism.html", label: "Taoism", desc: "Another Eastern path." },
-      { href: "stoicism.html", label: "Stoicism", desc: "Shares the focus on what is and isn’t in our control." },
-      { href: "theosophy.html", label: "Theosophy", desc: "One of the first Western movements to draw on Buddhism." }
+      { href: "traditions/taoism.html", label: "Taoism", desc: "Another Eastern path." },
+      { href: "traditions/stoicism.html", label: "Stoicism", desc: "Shares the focus on what is and isn’t in our control." },
+      { href: "traditions/theosophy.html", label: "Theosophy", desc: "One of the first Western movements to draw on Buddhism." }
     ],
 
     sections: [
@@ -84,8 +84,8 @@
       { label: "Four Noble Truths (Wikipedia)", href: "https://en.wikipedia.org/wiki/Four_Noble_Truths" },
       { label: "Noble Eightfold Path (Wikipedia)", href: "https://en.wikipedia.org/wiki/Noble_Eightfold_Path" },
       { label: "Access to Insight (Theravāda texts and translations)", href: "https://www.accesstoinsight.org/" },
-      { label: "Taoism", href: "taoism.html" },
-      { label: "Stoicism", href: "stoicism.html" }
+      { label: "Taoism", href: "traditions/taoism.html" },
+      { label: "Stoicism", href: "traditions/stoicism.html" }
     ],
 
     sourceNote: "History and core ideas drawn from Wikipedia’s article on Buddhism."

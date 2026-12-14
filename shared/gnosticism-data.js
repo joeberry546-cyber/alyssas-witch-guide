@@ -9,8 +9,8 @@
     ],
 
     related: [
-      { href: "neoplatonism.html", label: "Neoplatonism", desc: "Plotinus argued against Gnostic dualism." },
-      { href: "hermeticism.html", label: "Hermeticism", desc: "Another gnosis-centered tradition from the same era." }
+      { href: "traditions/neoplatonism.html", label: "Neoplatonism", desc: "Plotinus argued against Gnostic dualism." },
+      { href: "traditions/hermeticism.html", label: "Hermeticism", desc: "Another gnosis-centered tradition from the same era." }
     ],
 
     sections: [
@@ -48,8 +48,8 @@
       { label: "Nag Hammadi library (Wikipedia)", href: "https://en.wikipedia.org/wiki/Nag_Hammadi_library" },
       { label: "Valentinus (Wikipedia)", href: "https://en.wikipedia.org/wiki/Valentinus_(Gnostic)" },
       { label: "Mandaeism (Wikipedia)", href: "https://en.wikipedia.org/wiki/Mandaeism" },
-      { label: "Neoplatonism", href: "neoplatonism.html" },
-      { label: "Hermeticism", href: "hermeticism.html" }
+      { label: "Neoplatonism", href: "traditions/neoplatonism.html" },
+      { label: "Hermeticism", href: "traditions/hermeticism.html" }
     ],
 
     books: [

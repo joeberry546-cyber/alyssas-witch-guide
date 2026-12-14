@@ -9,7 +9,7 @@
     ],
 
     related: [
-      { href: "stoicism.html", label: "Stoicism", desc: "The great rival school, with a very different answer." }
+      { href: "traditions/stoicism.html", label: "Stoicism", desc: "The great rival school, with a very different answer." }
     ],
 
     sections: [
@@ -58,7 +58,7 @@
       { label: "Epicurus (Wikipedia)", href: "https://en.wikipedia.org/wiki/Epicurus" },
       { label: "Lucretius (Wikipedia)", href: "https://en.wikipedia.org/wiki/Lucretius" },
       { label: "Epicurus (Stanford Encyclopedia of Philosophy)", href: "https://plato.stanford.edu/entries/epicurus/" },
-      { label: "Stoicism", href: "stoicism.html" }
+      { label: "Stoicism", href: "traditions/stoicism.html" }
     ],
 
     books: [

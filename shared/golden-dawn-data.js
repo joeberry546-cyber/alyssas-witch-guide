@@ -9,9 +9,9 @@
     ],
 
     related: [
-      { href: "kabbalah.html", label: "Kabbalah", desc: "The Tree of Life as the order’s map." },
-      { href: "rosicrucians.html", label: "Rosicrucians", desc: "The order’s hierarchy drew on a Rosicrucian society." },
-      { href: "freemasonry.html", label: "Freemasonry", desc: "The founders were Masons." },
+      { href: "traditions/kabbalah.html", label: "Kabbalah", desc: "The Tree of Life as the order’s map." },
+      { href: "traditions/rosicrucians.html", label: "Rosicrucians", desc: "The order’s hierarchy drew on a Rosicrucian society." },
+      { href: "traditions/freemasonry.html", label: "Freemasonry", desc: "The founders were Masons." },
       { href: "tarot.html", label: "Tarot", desc: "The Golden Dawn’s tarot teachings shaped modern decks." }
     ],
 
@@ -47,8 +47,8 @@
       { label: "Hermetic Order of the Golden Dawn (Wikipedia)", href: "https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" },
       { label: "William Wynn Westcott (Wikipedia)", href: "https://en.wikipedia.org/wiki/William_Wynn_Westcott" },
       { label: "S. L. MacGregor Mathers (Wikipedia)", href: "https://en.wikipedia.org/wiki/MacGregor_Mathers" },
-      { label: "Kabbalah", href: "kabbalah.html" },
-      { label: "Rosicrucians", href: "rosicrucians.html" },
+      { label: "Kabbalah", href: "traditions/kabbalah.html" },
+      { label: "Rosicrucians", href: "traditions/rosicrucians.html" },
       { label: "Tarot", href: "tarot.html" }
     ],
 
