@@ -26,7 +26,7 @@
     { num:"IV", name:"The Emperor", tagline:"Ultimate Ruler", keywords:mergeKeywords(["Authority","Structure","Stability","Control"], ["Authority","Organization"]), reversedKeywords:["Control Freak","Immature"], notes:"Get Organized" },
     { num:"V", name:"The Hierophant", tagline:"The Wise Teacher", keywords:mergeKeywords(["Tradition","Belief systems","Conformity","Guidance"], ["Spirituality","Tradition"]), reversedKeywords:["Break Free","Poor Counsel"], notes:"Learn the Rules before you break them: Institutional Wisdom" },
     { num:"VI", name:"The Lovers", tagline:"Connection Card", keywords:mergeKeywords(["Connection","Choice","Alignment","Union"], ["Boundaries","Choices"]), reversedKeywords:["Bad Partners","Bad Communication"], notes:"Choose with your Whole Heart. How much of myself am I willing to give?" },
-    { num:"VII", name:"The Chariot", tagline:"Journey in My Time", keywords:mergeKeywords(["Willpower","Determination","Victory","Drive"], ["Choices","Control"]), reversedKeywords:["Fear","Self doubt","unknown"], notes:"Take Control, Your in the Driver's seat" },
+    { num:"VII", name:"The Chariot", tagline:"Journey in My Time", keywords:mergeKeywords(["Willpower","Determination","Victory","Drive"], ["Choices","Control"]), reversedKeywords:["Fear","Self doubt","unknown"], notes:"Take Control, You're in the Driver's seat" },
     { num:"VIII", name:"Strength", tagline:"Inner Roar", keywords:mergeKeywords(["Courage","Compassion","Inner strength","Patience"], ["Confidence","Self Belief"]), reversedKeywords:["Vanity","Negative Self Image"], notes:"Gentle is not Weak" },
     { num:"IX", name:"The Hermit", tagline:"Run to your Cave", keywords:mergeKeywords(["Introspection","Solitude","Guidance","Soul-searching"], ["Introspection","Solitude"]), reversedKeywords:["Rejection","Isolation"], notes:"Work on Yourself, but don't get stuck there" },
     { num:"X", name:"Wheel of Fortune", tagline:"The Clock of Our Lives", keywords:mergeKeywords(["Change","Cycles","Fate","Turning points"], ["Progress","Chance","Destiny"]), reversedKeywords:["Disappointment","Setbacks"], notes:"" },
@@ -57,9 +57,9 @@
   ];
 
   const SUITS = [
+    { name:"Swords", keywords:"Thought, conflict, ego, society or online" },
     { name:"Wands", keywords:"Drive, creativity, ambition, personal will" },
     { name:"Cups", keywords:"Connection, love, emotional life, intuition" },
-    { name:"Swords", keywords:"Thought, conflict, ego, society or online" },
     { name:"Pentacles", keywords:"Resources, work, health, material life" }
   ];
 

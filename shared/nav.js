@@ -36,6 +36,7 @@
     { id: 'festival-calendar', href: 'festival-calendar.html', label: 'Festival Calendar', glyph: '❂' },
     { id: 'astrology', href: 'astrology.html', label: 'Astrology', glyph: '✶' },
     { id: 'tarot', href: 'tarot.html', label: 'Tarot', glyph: '🜁' },
+    { id: 'tarot-spreads', href: 'tarot-spreads.html', label: 'Tarot Spreads', glyph: '✥' },
     { id: 'spellcrafting', href: 'spellcrafting.html', label: 'Spellcrafting', glyph: '✦' },
     { id: 'pyramid', href: 'pyramid.html', label: "Witches' Pyramid", glyph: '▲' },
     { id: 'alchemy', href: 'alchemy.html', label: 'Alchemy', glyph: '⚗' },

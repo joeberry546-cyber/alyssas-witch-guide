@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Tarot Spreads</title>
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .spread-title { font-family: var(--font-display); font-weight: 600; color: var(--pine); font-size: 1.15rem; }
+  .spread-art { display: block; width: 100%; height: auto; margin: 6px auto 16px; }
+  .spread-list { margin: 0 0 12px; padding-left: 1.6em; line-height: 1.7; }
+  .text-link { color: var(--teal); font-weight: 600; }
+  .credit-line a { color: inherit; text-decoration: underline; }
+</style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content">
+
+    <p>There are a near infinite number of spreads that can be used for Tarot readings. You can make your own however you like. There is no right or wrong way to arrange the cards. However, there are some common ways that are worth knowing about.</p>
+    <p><a class="text-link" href="tarot.html">See the Tarot cards →</a></p>
+
+    <div id="spreads"></div>
+
+  </div>
+</div>
+
+<script src="shared/spreads-data.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'tarot-spreads', title: 'Tarot Spreads', eyebrow: "Alyssa's Guide to Witchcraft" });
+
+// One diagram: all the card backs first, then the order numbers on top.
+function diagram(s) {
+  const backs = s.cards.map(c =>
+    `<image href="assets/card-back.svg" x="${c.x - 50}" y="${c.y - 83.5}" width="100" height="167"${c.turned ? ` transform="rotate(90 ${c.x} ${c.y})"` : ''}/>`
+  ).join('');
+  const numbers = s.cards.map((c, i) => {
+    const x = c.turned ? c.x + 60 : c.x;
+    const y = c.turned ? c.y : c.y + 59;
+    return `<circle cx="${x}" cy="${y}" r="17" fill="#F4EEDD" stroke="#C9A24E" stroke-width="2"/>
+      <text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#142A1E">${i + 1}</text>`;
+  }).join('');
+  return `<svg class="spread-art" style="max-width:${s.maxWidth}px" viewBox="-3 -3 ${s.width + 6} ${s.height + 6}" role="img" aria-label="${s.title}: ${s.cards.length} card layout, numbered in pull order">${backs}${numbers}</svg>`;
+}
+
+const list = items => `<ol class="spread-list">${items.map(m => `<li>${m}</li>`).join('')}</ol>`;
+const handle = h => `<a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">@${h}</a>`;
+
+document.getElementById('spreads').innerHTML = SpreadsData.SPREADS.map(s => `
+  <div class="accordion-item">
+    <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+      <span class="spread-title">${s.title}</span><span class="chevron">▾</span>
+    </div>
+    <div class="accordion-body">
+      ${diagram(s)}
+      <p>${s.note}</p>
+      ${s.meanings.length ? list(s.meanings) : ''}
+      ${s.variations ? list(s.variations.map(v => v.join(' / '))) : ''}
+      ${s.credit ? `<p class="muted small credit-line">Three card spreads from ${s.credit.map(handle).join(' and ')}.</p>` : ''}
+    </div>
+  </div>
+`).join('');
+
+// Cards open and close on tap (all start closed)
+document.querySelectorAll('.accordion-header').forEach(h => {
+  const toggle = () => {
+    const item = h.parentElement;
+    const open = item.classList.toggle('open');
+    h.setAttribute('aria-expanded', open);
+    item.querySelector('.accordion-body').style.maxHeight = open ? item.querySelector('.accordion-body').scrollHeight + 40 + 'px' : 0;
+  };
+  h.addEventListener('click', toggle);
+  h.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+});
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.accordion-item.open .accordion-body').forEach(b => {
+    b.style.maxHeight = b.scrollHeight + 40 + 'px';
+  });
+});
+</script>
+</body>
+</html>
