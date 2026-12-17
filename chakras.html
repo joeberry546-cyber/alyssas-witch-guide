@@ -10,21 +10,35 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap');
 
-  .body-wrap { display:flex; justify-content:center; margin: 6px 0 18px; }
-  #bodySvg { width: 100%; max-width: 260px; height: auto; }
-  .chakra-point { cursor: pointer; }
-  .chakra-point .point-backing { fill: var(--ivory); stroke: var(--moss-soft); stroke-width: 1.5; }
-  .chakra-point.selected .point-backing { stroke: var(--rose-deep); stroke-width: 3; }
-  .chakra-label { font-family: var(--font-body); font-size: 12px; fill: var(--ink); pointer-events: none; }
-  .chakra-label.selected { font-weight: 600; fill: var(--pine); }
-  .devanagari { font-family: 'Noto Sans Devanagari', 'FreeSans', sans-serif; }
+  .chakra-intro { margin: 4px 0 14px; }
+  .figure-wrap { margin: 6px 0 10px; }
+  #chakraSvg { display:block; width:100%; max-width:440px; height:auto; margin:0 auto; }
+  .fig-fill { fill: var(--sage); }
+  .fig-arm { fill: none; stroke: var(--sage); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+  .fig-fold { fill: none; stroke: var(--moss-soft); stroke-width: 2.5; stroke-linecap: round; }
+  .fig-spine { stroke: var(--ivory); stroke-width: 2; stroke-opacity: .8; }
+  .dot-core { stroke: var(--ivory); stroke-width: 2; }
+  .dot-ring { fill: none; stroke: var(--ink); stroke-width: 0; }
+  .hit { cursor: pointer; outline: none; }
+  .hit.selected .dot-ring { stroke-width: 2.5; }
+  .bar { stroke: transparent; stroke-width: 3; }
+  .hit.selected .bar { stroke: var(--ink); }
+  .bar-label { font-family: var(--font-body); font-size: 17px; text-anchor: middle; pointer-events: none; }
+  .devanagari { font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'FreeSans', sans-serif; }
 
-  .chakra-detail .detail-head { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
-  .chakra-detail .detail-glyph { flex-shrink: 0; }
-  .chakra-detail h2 { margin-bottom: 0; }
-  .chakra-detail .sanskrit { font-style: italic; color: var(--ink-soft); }
-  .chakra-detail .pills { margin: 8px 0; }
-  .chakra-detail .meta-line { margin: 0 0 10px; }
+  .modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; z-index:1000; padding: 16px; box-sizing: border-box; }
+  .modal-overlay.active { display:flex; }
+  .modal-content { background: var(--paper); border-radius: 12px; border-top: 5px solid var(--chakra, var(--gold)); padding: 18px 20px 20px; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 4px 16px rgba(0,0,0,.3); position: relative; box-sizing: border-box; }
+  .modal-close { position:absolute; top:6px; right:8px; background:none; border:none; font-size:1.6rem; cursor:pointer; color: var(--ink-soft); width:36px; height:36px; padding:0; }
+  .modal-head { display:flex; align-items:center; gap:14px; }
+  .modal-head svg { flex-shrink:0; }
+  .modal-name { font-family: var(--font-display); font-weight:600; color: var(--pine); font-size:1.5rem; margin:0; }
+  .modal-sanskrit { font-style: italic; color: var(--ink-soft); font-size:.95rem; }
+  .modal-mantra { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--ink); margin-top: 4px; }
+  .modal-pills { margin: 12px 0 8px; }
+  .modal-pills .pill { margin-bottom: 4px; }
+  .modal-meta { color: var(--ink-soft); font-size: .85rem; margin: 0 0 10px; }
+  .modal-text { margin: 0; }
 </style>
 <script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -32,50 +46,21 @@
 <div class="app-shell">
   <div class="app-content">
 
-    <p class="muted center small">Tap a point on the body for that chakra's lotus, yantra, and correspondences.</p>
+    <p class="chakra-intro"><em>Chakra</em> is a Sanskrit word meaning &ldquo;wheel.&rdquo; In the yogic and Tantric traditions of India, chakras are described as centers of subtle energy along the spine, each linked to an element, a seed sound, and an area of life. The seven-chakra system most people know today draws on a 16th-century Sanskrit text, and it reached the West through Theosophy in the early 1900s. The rainbow colors and the &ldquo;I am&rdquo; phrases come mostly from later Western writers rather than the old texts. Here they work as a map for reflection and meditation, not as a physical fact.</p>
 
-    <div class="body-wrap">
-      <svg id="bodySvg" viewBox="0 0 270 340">
-        <!-- Body silhouette, seated in lotus pose -->
-        <circle cx="110" cy="58" r="34" fill="var(--moss-soft)" stroke="var(--pine)" stroke-width="1.5"/>
-        <rect x="101" y="90" width="18" height="14" rx="7" fill="var(--moss-soft)"/>
-        <path d="M75,104 C75,99 145,99 145,104 C155,140 170,190 176,235 C180,258 182,275 168,286 C148,298 128,294 110,294 C92,294 72,298 52,286 C38,275 40,258 44,235 C50,190 65,140 75,104 Z"
-              fill="var(--moss-soft)" stroke="var(--pine)" stroke-width="1.5"/>
-        <ellipse cx="110" cy="290" rx="20" ry="9" fill="var(--moss-soft)" stroke="var(--pine)" stroke-width="1.5"/>
+    <p class="muted center small">Tap a dot or a name to see that chakra.</p>
 
-        <!-- Chakra point slots (filled by JS) -->
-        <g class="chakra-point" data-id="crown" transform="translate(110,20)"></g>
-        <g class="chakra-point" data-id="thirdEye" transform="translate(110,60)"></g>
-        <g class="chakra-point" data-id="throat" transform="translate(110,100)"></g>
-        <g class="chakra-point" data-id="heart" transform="translate(110,140)"></g>
-        <g class="chakra-point" data-id="solar" transform="translate(110,180)"></g>
-        <g class="chakra-point" data-id="sacral" transform="translate(110,220)"></g>
-        <g class="chakra-point" data-id="root" transform="translate(110,260)"></g>
-
-        <!-- Labels -->
-        <text class="chakra-label" id="label-crown" x="136" y="24">Crown</text>
-        <text class="chakra-label" id="label-thirdEye" x="156" y="64">Third Eye</text>
-        <text class="chakra-label" id="label-throat" x="155" y="104">Throat</text>
-        <text class="chakra-label" id="label-heart" x="178" y="144">Heart</text>
-        <text class="chakra-label" id="label-solar" x="182" y="184">Solar Plexus</text>
-        <text class="chakra-label" id="label-sacral" x="185" y="224">Sacral</text>
-        <text class="chakra-label" id="label-root" x="185" y="264">Root</text>
-      </svg>
+    <div class="figure-wrap">
+      <svg id="chakraSvg" viewBox="0 0 360 346" role="group" aria-label="Seated figure with seven chakra points along the spine, each joined to a colored name bar"></svg>
     </div>
 
-    <div class="card rose-accent chakra-detail" id="chakraDetail">
-      <div class="detail-head">
-        <span class="detail-glyph" id="detailGlyph"></span>
-        <div>
-          <h2 id="detailName"></h2>
-          <span class="sanskrit small" id="detailSanskrit"></span>
-        </div>
-      </div>
-      <div class="pills" id="detailPills"></div>
-      <p class="muted small meta-line" id="detailMeta"></p>
-      <p id="detailText" style="margin:0;"></p>
-    </div>
+  </div>
+</div>
 
+<div class="modal-overlay" id="chakraModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal-content" id="modalContent">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
   </div>
 </div>
 
@@ -85,122 +70,116 @@
 initNav({ page: 'chakras', title: "Chakras", eyebrow: "Alyssa's Guide to Witchcraft" });
 
 const NS = "http://www.w3.org/2000/svg";
+const DOT_Y = { crown: 24, thirdEye: 66, throat: 106, heart: 150, solar: 184, sacral: 214, root: 246 };
+const ORDER = ['crown', 'thirdEye', 'throat', 'heart', 'solar', 'sacral', 'root'];
+const byId = {};
+ChakrasData.CHAKRAS.forEach(c => { byId[c.id] = c; });
 
-function petalPath(r0, r1, hw) {
-  const mid = -(r0 + r1) / 2;
-  return `M0,${-r0} Q${hw},${mid} 0,${-r1} Q${-hw},${mid} 0,${-r0} Z`;
+function lum(h) {
+  const f = x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4);
+  const r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255;
+  return .2126 * f(r) + .7152 * f(g) + .0722 * f(b);
+}
+function textOn(h) {
+  const l = lum(h);
+  return (1.05 / (l + .05)) > ((l + .05) / .0555) ? '#FFFFFF' : '#2B2620';
 }
 
-function lotusRing(petals, r0, r1, color, angleOffset) {
-  angleOffset = angleOffset || 0;
-  const hw = Math.min(14, Math.max(2.5, (Math.PI * ((r0 + r1) / 2) / petals) * 0.5));
+function petalPath(r0, r1, hw) {
+  const L = r1 - r0;
+  return `M0,${-r0} C${hw*1.5},${-r0-L*.1} ${hw*1.1},${-r1+L*.35} 0,${-r1} C${-hw*1.1},${-r1+L*.35} ${-hw*1.5},${-r0-L*.1} 0,${-r0} Z`;
+}
+function lotusRing(n, r0, r1, color, off, opacity) {
+  const hw = Math.min(16, Math.max(3, Math.PI * ((r0 + r1) / 2) / n * .85));
   let s = '';
-  for (let i = 0; i < petals; i++) {
-    const ang = angleOffset + i * (360 / petals);
-    s += `<path d="${petalPath(r0, r1, hw)}" transform="rotate(${ang})" fill="${color}" stroke="var(--ivory)" stroke-width="1"/>`;
+  for (let i = 0; i < n; i++) {
+    s += `<path d="${petalPath(r0, r1, hw)}" transform="rotate(${off + i * 360 / n})" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="1"/>`;
   }
   return s;
 }
-
-function chandraBindu(color) {
-  return `<path d="M-7,0.8 Q0,-6 7,0.8 Q0,-1.8 -7,0.8 Z" fill="${color}" stroke="var(--ivory)" stroke-width="0.9"/>
-          <circle cx="0" cy="-7.8" r="2.3" fill="${color}" stroke="var(--ivory)" stroke-width="0.9"/>`;
-}
-
 function yantraMarkup(c) {
-  const color = c.color;
-  const a = 14;
-  const letterFontSize = 15;
-  let outline = '';
-  let letterEl = `<text class="devanagari" x="0" y="5.5" text-anchor="middle" font-size="${letterFontSize}" font-weight="600" fill="${color}">${c.devanagari}</text>`;
-  let binduY = -a - 5;
-
+  const k = c.color, w = `fill="none" stroke="${k}" stroke-width="1.5"`;
+  let o = '', size = 11, ty = 4;
   switch (c.yantra) {
-    case 'square-triangle': // Root
-      outline = `<rect x="${-a}" y="${-a}" width="${2*a}" height="${2*a}" fill="none" stroke="${color}" stroke-width="1.6"/>
-                  <polygon points="0,${a*0.85} ${-a*0.8},${-a*0.65} ${a*0.8},${-a*0.65}" fill="none" stroke="${color}" stroke-width="1.3"/>`;
-      break;
-    case 'crescent-outline': // Sacral
-      outline = `<path d="M0,${-a} A${a},${a} 0 1,0 0,${a} A${a*0.6},${a} 0 1,1 0,${-a} Z" fill="none" stroke="${color}" stroke-width="1.6"/>`;
-      break;
-    case 'triangle-down': // Solar Plexus
-      outline = `<polygon points="0,${a} ${-a},${-a*0.75} ${a},${-a*0.75}" fill="none" stroke="${color}" stroke-width="1.6"/>`;
-      binduY = -a * 0.75 - 5;
-      break;
-    case 'hexagram': // Heart
-      outline = `<polygon points="0,${-a} ${-a*0.87},${a*0.5} ${a*0.87},${a*0.5}" fill="none" stroke="${color}" stroke-width="1.5"/>
-                  <polygon points="0,${a} ${-a*0.87},${-a*0.5} ${a*0.87},${-a*0.5}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
-      break;
-    case 'circle-triangle': // Throat
-      outline = `<circle r="${a}" fill="none" stroke="${color}" stroke-width="1.6"/>
-                  <polygon points="0,${a*0.68} ${-a*0.6},${-a*0.48} ${a*0.6},${-a*0.48}" fill="none" stroke="${color}" stroke-width="1.2"/>`;
-      break;
-    case 'om-wings': // Third Eye
-      outline = `<polygon points="0,${a*0.75} ${-a*0.85},${-a*0.6} ${a*0.85},${-a*0.6}" fill="none" stroke="${color}" stroke-width="1.4"/>`;
-      letterEl = `<text class="devanagari" x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="${color}">${c.devanagari}</text>`;
-      binduY = -a * 0.6 - 5;
-      break;
-    case 'om': // Crown — just the OM, no outline/bindu
-      return `<text class="devanagari" x="0" y="6.5" text-anchor="middle" font-size="19" font-weight="600" fill="${color}">${c.devanagari}</text>`;
+    case 'square-triangle': o = `<rect x="-11" y="-11" width="22" height="22" ${w}/><polygon points="0,9 -8,-6 8,-6" ${w}/>`; break;
+    case 'crescent-circle': o = `<circle r="12" ${w}/><path d="M3,-9 A9,9 0 1,0 3,9 A6.5,9 0 1,1 3,-9Z" fill="${k}"/>`; break;
+    case 'triangle-circle': o = `<circle r="13" ${w}/><polygon points="0,9 -9,-6 9,-6" ${w}/>`; break;
+    case 'hexagram': o = `<polygon points="0,-12 -10.4,6 10.4,6" ${w}/><polygon points="0,12 -10.4,-6 10.4,-6" ${w}/>`; break;
+    case 'circle-triangle': o = `<circle r="13" ${w}/><polygon points="0,9 -8,-5 8,-5" ${w}/>`; break;
+    case 'triangle-om': o = `<circle r="13" ${w}/><polygon points="0,9 -9,-6 9,-6" ${w}/>`; size = 12; break;
+    case 'om-circle': o = `<circle r="13" ${w}/>`; size = 18; ty = 6; break;
   }
-
-  return outline + letterEl + `<g transform="translate(0,${binduY})">${chandraBindu(color)}</g>`;
+  return o + `<text class="devanagari" x="0" y="${ty}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${k}">${c.devanagari}</text>`;
+}
+function lotusMarkup(c) {
+  let s;
+  if (c.id === 'crown') s = lotusRing(24, 22, 52, c.color, 0, .35) + lotusRing(16, 18, 42, c.color, 11, .6) + lotusRing(12, 16, 32, c.color, 0, .9);
+  else if (c.id === 'thirdEye') s = lotusRing(2, 16, 52, c.color, 90, .45) + lotusRing(2, 16, 36, c.color, 90, .9);
+  else s = lotusRing(c.petals, 18, 52, c.color, 0, .4) + lotusRing(c.petals, 18, 38, c.color, 180 / c.petals, .85);
+  return s + `<circle r="21" fill="#F4EEDD" stroke="${c.color}" stroke-width="1.5"/>` + yantraMarkup(c);
 }
 
-function chakraGlyphMarkup(c) {
-  let petalsMarkup;
-  if (c.id === 'crown') {
-    petalsMarkup = lotusRing(8, 27, 47, c.color) + lotusRing(16, 13, 27, c.color);
-  } else if (c.id === 'thirdEye') {
-    petalsMarkup = lotusRing(2, 18, 46, c.color, 90);
-  } else {
-    petalsMarkup = lotusRing(c.petals, 18, 46, c.color);
-  }
-  return petalsMarkup + yantraMarkup(c);
+function buildFigure() {
+  let h = '<g transform="translate(-50,0)">';
+  h += '<g class="fig-fill"><ellipse cx="150" cy="70" rx="24" ry="29"/><rect x="141" y="92" width="18" height="22" rx="6"/>';
+  h += '<path d="M116,110 Q150,102 184,110 Q200,118 198,150 L194,232 Q150,246 106,232 L102,150 Q100,118 116,110Z"/>';
+  h += '<rect x="108" y="226" width="84" height="40" rx="10"/></g>';
+  h += '<path class="fig-arm" d="M186,122 Q218,152 216,204 Q216,240 236,270"/><path class="fig-arm" d="M114,122 Q82,152 84,204 Q84,240 64,270"/>';
+  h += '<g class="fig-fill"><circle cx="238" cy="274" r="11"/><circle cx="62" cy="274" r="11"/>';
+  h += '<path d="M60,270 Q48,306 84,326 Q150,350 216,326 Q252,306 240,270 Q196,256 150,256 Q104,256 60,270Z"/></g>';
+  h += '<path class="fig-fold" d="M92,312 Q130,288 176,314 M208,312 Q170,288 124,314"/></g>';
+  h += '<line class="fig-spine" x1="100" y1="24" x2="100" y2="246"/>';
+  ORDER.forEach((id, i) => {
+    const c = byId[id], y = DOT_Y[id], by = 26 + i * 47;
+    h += `<path d="M109,${y} H132 L162,${by} H204" fill="none" stroke="${c.color}" stroke-width="1.5"/>`;
+    h += `<g class="hit" data-id="${id}" role="button" tabindex="0" aria-label="${c.name} chakra">` +
+         `<rect class="bar" x="204" y="${by-21}" width="152" height="42" rx="7" fill="${c.color}"/>` +
+         `<text class="bar-label" x="280" y="${by+6}" fill="${textOn(c.color)}">${c.name}</text></g>`;
+    h += `<g class="hit" data-id="${id}" role="button" tabindex="0" aria-label="${c.name} chakra">` +
+         `<circle cx="100" cy="${y}" r="15" fill="transparent"/>` +
+         `<circle class="dot-ring" cx="100" cy="${y}" r="12"/>` +
+         `<circle class="dot-core" cx="100" cy="${y}" r="8" fill="${c.color}"/></g>`;
+  });
+  document.getElementById('chakraSvg').innerHTML = h;
 }
 
-// Build the small on-body markers
-const MARKER_R = 17;
-const MARKER_SCALE = 0.34;
-ChakrasData.CHAKRAS.forEach((c) => {
-  const slot = document.querySelector(`.chakra-point[data-id="${c.id}"]`);
-  const backing = document.createElementNS(NS, 'circle');
-  backing.setAttribute('class', 'point-backing');
-  backing.setAttribute('r', MARKER_R);
-  slot.appendChild(backing);
+function setSelected(id) {
+  document.querySelectorAll('#chakraSvg .hit').forEach(g => g.classList.toggle('selected', g.dataset.id === id));
+}
 
-  const g = document.createElementNS(NS, 'g');
-  g.setAttribute('transform', `scale(${MARKER_SCALE})`);
-  g.innerHTML = chakraGlyphMarkup(c);
-  slot.appendChild(g);
-
-  slot.addEventListener('click', () => showChakra(c.id));
-});
-
-function showChakra(id) {
-  const c = ChakrasData.CHAKRAS.find(x => x.id === id);
+function openChakra(id) {
+  const c = byId[id];
   if (!c) return;
-
-  document.querySelectorAll('.chakra-point').forEach(p => p.classList.remove('selected'));
-  document.querySelectorAll('.chakra-label').forEach(l => l.classList.remove('selected'));
-  document.querySelector(`.chakra-point[data-id="${id}"]`).classList.add('selected');
-  document.getElementById(`label-${id}`).classList.add('selected');
-
-  document.getElementById('detailGlyph').innerHTML =
-    `<svg viewBox="-55 -55 110 110" width="64" height="64">${chakraGlyphMarkup(c)}</svg>`;
-  document.getElementById('detailName').textContent = c.name;
-  document.getElementById('detailSanskrit').textContent = c.sanskrit;
-
-  const pills = [`<span class="pill teal">${c.element}</span>`];
-  pills.push(c.seed ? `<span class="pill gold">Seed sound: ${c.seed}</span>` : `<span class="pill gold">Beyond sound</span>`);
-  document.getElementById('detailPills').innerHTML = pills.join('');
-
-  document.getElementById('detailMeta').textContent =
-    `${c.petalsDisplay || c.petals + ' petals'} · ${c.location}`;
-  document.getElementById('detailText').textContent = c.text;
+  setSelected(id);
+  const pillText = textOn(c.color);
+  document.getElementById('modalContent').style.setProperty('--chakra', c.color);
+  document.getElementById('modalBody').innerHTML =
+    `<div class="modal-head"><svg viewBox="-56 -56 112 112" width="96" height="96" aria-hidden="true">${lotusMarkup(c)}</svg>` +
+    `<div><h2 class="modal-name" id="modalName">${c.name}</h2><div class="modal-sanskrit">${c.sanskrit}</div>` +
+    `<div class="modal-mantra">“${c.mantra}”</div></div></div>` +
+    `<div class="modal-pills"><span class="pill" style="background:${c.color};color:${pillText}">${c.colorName}</span>` +
+    `<span class="pill teal">${c.element}</span>` +
+    `<span class="pill gold">${c.seed ? 'Seed sound: ' + c.seed : 'Beyond sound'}</span></div>` +
+    `<p class="modal-meta">${c.petalsDisplay || c.petals + ' petals'} · ${c.location}</p>` +
+    `<p class="modal-text">${c.text}</p>`;
+  document.getElementById('chakraModal').classList.add('active');
 }
 
-showChakra('root');
+function closeChakra() {
+  document.getElementById('chakraModal').classList.remove('active');
+  setSelected(null);
+}
+
+buildFigure();
+document.querySelectorAll('#chakraSvg .hit').forEach(g => {
+  g.addEventListener('click', () => openChakra(g.dataset.id));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChakra(g.dataset.id); } });
+});
+document.getElementById('modalClose').addEventListener('click', closeChakra);
+document.getElementById('chakraModal').addEventListener('click', e => {
+  if (!document.getElementById('modalContent').contains(e.target)) closeChakra();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChakra(); });
 </script>
 </body>
 </html>

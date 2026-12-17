@@ -539,3 +539,10 @@ html[data-theme="dark-academia"] {
   --shadow: rgba(0, 0, 0, 0.45);
 }
 html[data-theme="dark-academia"] .app-header { color: var(--ivory); }
+/* Light text for the principles and spells pages (their text used --pine-deep, which is near-black here). */
+html[data-theme="dark-academia"] .mantra,
+html[data-theme="dark-academia"] .core,
+html[data-theme="dark-academia"] .pair,
+html[data-theme="dark-academia"] .quote,
+html[data-theme="dark-academia"] .verse,
+html[data-theme="dark-academia"] .ib-shadow .word { color: var(--ivory); }

@@ -20,13 +20,32 @@
   .date-row { display:flex; gap:8px; align-items:center; margin-top:12px; }
   .wheel-wrap { display:flex; justify-content:center; margin: 10px 0 6px; }
   #ringSvg { width:100%; max-width: 320px; height:auto; }
-  .hour-wedge { stroke: var(--ivory); stroke-width: 1; }
+  .hour-wedge { stroke: var(--wheel-edge); stroke-width: 1; }
   .hour-wedge.current { stroke: var(--rose-deep); stroke-width: 2.5; }
   .marker-line { stroke: var(--gold); stroke-width: 2.5; }
   .marker-dot { fill: var(--gold); }
   .sunrise-label, .sunset-label { font-size: 8px; font-family: var(--font-body); fill: var(--ink-soft); text-anchor:middle; }
   table.ref-table td.planet-cell { white-space:nowrap; }
   .glyph-lg { font-size: 1.05rem; margin-right: 4px; }
+  /* Wheel colours. Herbarium values are the original ones; dark academia swaps day and night. */
+  :root {
+    --wheel-day: var(--paper-2);
+    --wheel-day-past: var(--sand);
+    --wheel-night: var(--pine);
+    --wheel-night-past: #0E1F16;
+    --wheel-day-label: var(--ink);
+    --wheel-night-label: var(--ivory);
+    --wheel-edge: var(--ivory);
+  }
+  html[data-theme="dark-academia"] {
+    --wheel-day: #E6D8BE;
+    --wheel-day-past: #B8A688;
+    --wheel-night: #3A3224;
+    --wheel-night-past: #120E0B;
+    --wheel-day-label: #1E1814;
+    --wheel-night-label: #E6D8BE;
+    --wheel-edge: #1E1814;
+  }
 </style>
 <script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -216,8 +235,8 @@ function render() {
     const path = document.createElementNS(NS, 'path');
     path.setAttribute('d', annulusPath(R_INNER, R_OUTER, a0, a1));
     let fill;
-    if (h.isDay) fill = isPast ? 'var(--sand)' : 'var(--paper-2)';
-    else fill = isPast ? '#0E1F16' : 'var(--pine)';
+    if (h.isDay) fill = isPast ? 'var(--wheel-day-past)' : 'var(--wheel-day)';
+    else fill = isPast ? 'var(--wheel-night-past)' : 'var(--wheel-night)';
     path.setAttribute('fill', fill);
     path.setAttribute('class', 'hour-wedge' + (isCurrent ? ' current' : ''));
     svg.appendChild(path);
@@ -229,7 +248,7 @@ function render() {
     label.setAttribute('text-anchor', 'middle');
     label.setAttribute('dominant-baseline', 'middle');
     label.setAttribute('font-size', '11');
-    label.setAttribute('fill', h.isDay ? 'var(--ink)' : 'var(--ivory)');
+    label.setAttribute('fill', h.isDay ? 'var(--wheel-day-label)' : 'var(--wheel-night-label)');
     label.textContent = AstroCore.PLANET_SYMBOLS[h.planet];
     svg.appendChild(label);
 

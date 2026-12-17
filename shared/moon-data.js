@@ -10,48 +10,37 @@
   const NS = "http://www.w3.org/2000/svg";
   const LIGHT = "#F4EEDD", DARK = "#1F3B2C", OUTLINE = "#B8912F";
 
-  // Returns an SVG <g>...</g> markup string for a given phase name, centered at (0,0)
-  // with the given radius. Purely stylized / line-art, not a realistic render.
+  // Returns an SVG <g>...</g> markup string for a given phase name, centred at (0,0)
+  // with the given radius. Line-art drawn from the real lighting geometry:
+  // the lit part is a half-disc (the limb) plus or minus a half-ellipse (the terminator).
+  // Waxing phases are lit on the right; waning phases are the mirror image.
+  // k = fraction of the disc that is lit; a = half-width of the terminator ellipse.
   function moonIconMarkup(phaseName, R) {
-    const id = 'clip' + Math.random().toString(36).slice(2, 9);
-    const clip = `<clipPath id="${id}"><circle cx="0" cy="0" r="${R}"/></clipPath>`;
-    let inner = '';
-    const d = R * 1.5;
-    switch (phaseName) {
-      case 'New Moon':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>`;
-        break;
-      case 'Waxing Crescent':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>
-          <g clip-path="url(#${id})"><circle cx="${d}" cy="0" r="${R}" fill="${LIGHT}"/></g>`;
-        break;
-      case 'First Quarter':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>
-          <path d="M0,${-R} A ${R},${R} 0 0 1 0,${R} Z" fill="${LIGHT}"/>`;
-        break;
-      case 'Waxing Gibbous':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${LIGHT}"/>
-          <g clip-path="url(#${id})"><circle cx="${-d}" cy="0" r="${R}" fill="${DARK}"/></g>`;
-        break;
-      case 'Full Moon':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${LIGHT}"/>`;
-        break;
-      case 'Waning Gibbous':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${LIGHT}"/>
-          <g clip-path="url(#${id})"><circle cx="${d}" cy="0" r="${R}" fill="${DARK}"/></g>`;
-        break;
-      case 'Last Quarter':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>
-          <path d="M0,${-R} A ${R},${R} 0 0 0 0,${R} Z" fill="${LIGHT}"/>`;
-        break;
-      case 'Waning Crescent':
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>
-          <g clip-path="url(#${id})"><circle cx="${-d}" cy="0" r="${R}" fill="${LIGHT}"/></g>`;
-        break;
-      default:
-        inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>`;
+    const PHASES = {
+      "New Moon": null,
+      "Waxing Crescent": { k: 0.15, flip: false },
+      "First Quarter":   { k: 0.5,  flip: false },
+      "Waxing Gibbous":  { k: 0.85, flip: false },
+      "Full Moon":       { k: 1,    flip: false },
+      "Waning Gibbous":  { k: 0.85, flip: true },
+      "Last Quarter":    { k: 0.5,  flip: true },
+      "Waning Crescent": { k: 0.15, flip: true }
+    };
+    const spec = PHASES[phaseName];
+    let inner = `<circle cx="0" cy="0" r="${R}" fill="${DARK}"/>`;   // unlit side
+    if (spec && spec.k >= 1) {
+      inner = `<circle cx="0" cy="0" r="${R}" fill="${LIGHT}"/>`;
+    } else if (spec) {
+      const a = R * Math.abs(1 - 2 * spec.k);                        // terminator half-width
+      // Right half-disc (limb), then the terminator back to the top.
+      // Crescent (k < 0.5): terminator bulges into the lit side, so the lit part is a thin band.
+      // Gibbous (k > 0.5): terminator bulges into the dark side, so the lit part is most of the disc.
+      const sweep = spec.k < 0.5 ? 0 : 1;
+      const path = `M0,${-R} A${R},${R} 0 0 1 0,${R} A${a},${R} 0 0 ${sweep} 0,${-R} Z`;
+      const tf = spec.flip ? ' transform="scale(-1,1)"' : '';
+      inner += `<g${tf}><path d="${path}" fill="${LIGHT}"/></g>`;
     }
-    return `<defs>${clip}</defs>${inner}<circle cx="0" cy="0" r="${R}" fill="none" stroke="${OUTLINE}" stroke-width="${Math.max(1, R*0.04)}"/>`;
+    return `${inner}<circle cx="0" cy="0" r="${R}" fill="none" stroke="${OUTLINE}" stroke-width="${Math.max(1, R * 0.04)}"/>`;
   }
 
   // DRAFT correspondences: traditional and personal blend, edit freely.
