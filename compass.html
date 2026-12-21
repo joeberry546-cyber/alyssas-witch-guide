@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — The Witch's Compass</title>
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .lede { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--teal); text-align: center; margin: 2px 0 4px; line-height: 1.35; }
+  .lede-by { text-align: center; color: var(--gold); font-size: .82rem; letter-spacing: .06em; margin: 0 0 16px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .roads { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .road { background: var(--surface); border: 1px solid var(--moss-soft); border-radius: 12px; padding: 4px 12px; }
+  .road-toggle {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 56px; padding: 6px 0;
+    background: none; border: none; color: inherit; font: inherit;
+  }
+  .road-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  .swatch { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink-soft); }
+  .road-label { flex: 1 1 auto; min-width: 0; }
+  .road-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.15; color: var(--pine); }
+  .road-tag { display: block; font-family: var(--font-display); font-style: italic; font-size: 1.02rem; color: var(--teal); }
+  .road-toggle .chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--gold); transition: transform .2s ease; }
+  .road.open .road-toggle .chev { transform: rotate(180deg); }
+
+  .road-detail { display: none; padding: 4px 0 12px; }
+  .road.open .road-detail { display: block; }
+  .facts { margin: 0 0 10px; display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; row-gap: 5px; font-size: .95rem; }
+  .facts dt { font-family: var(--font-display); font-weight: 700; color: var(--teal); }
+  .facts dd { margin: 0; }
+  .road-summary { font-size: .95rem; margin: 0; }
+
+  .cite { font-size: .85rem; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .road-toggle .chev { transition: none; } }
+</style>
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-content">
+
+    <p class="lede" id="quote"></p>
+    <p class="lede-by" id="quoteBy"></p>
+
+    <div class="card" id="introCard"></div>
+
+    <h2 class="section-title">The four roads</h2>
+    <p class="muted">Tap a road to open it.</p>
+    <ul class="roads" id="roads"></ul>
+
+    <hr class="divider">
+    <p class="cite" id="cite"></p>
+
+  </div>
+</div>
+
+<script src="shared/compass-data.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'compass', title: "The Witch's Compass", eyebrow: "Alyssa's Guide to Witchcraft" });
+
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text) e.textContent = text;
+  return e;
+}
+
+const D = CompassData;
+document.getElementById('quote').textContent = '\u201C' + D.QUOTE.text + '\u201D';
+document.getElementById('quoteBy').textContent = '\u2014 ' + D.QUOTE.by;
+D.INTRO.forEach(t => document.getElementById('introCard').appendChild(el('p', '', t)));
+document.getElementById('cite').textContent = 'Source: ' + D.CITATION;
+
+const list = document.getElementById('roads');
+D.ROADS.forEach(r => {
+  const li = el('li', 'road');
+  li.id = 'road-' + r.id;
+
+  const btn = el('button', 'road-toggle');
+  btn.type = 'button';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'detail-' + r.id);
+  const sw = el('span', 'swatch');
+  sw.style.background = r.swatch;
+  sw.setAttribute('aria-hidden', 'true');
+  const label = el('span', 'road-label');
+  label.appendChild(el('span', 'road-name', r.name));
+  label.appendChild(el('span', 'road-tag', r.tag));
+  btn.appendChild(sw);
+  btn.appendChild(label);
+  btn.insertAdjacentHTML('beforeend', '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>');
+
+  const detail = el('div', 'road-detail');
+  detail.id = 'detail-' + r.id;
+  const dl = el('dl', 'facts');
+  [
+    ['Direction', r.name.replace('The ', '').replace(' Road', '')],
+    ['Color', r.colorName],
+    ['Element', r.element],
+    ['Season', r.season],
+    ['Tools', r.tools],
+    ['Virtue', r.virtue],
+    ['Animal', r.animal],
+    ['Realm', r.realm]
+  ].forEach(([k, v]) => { dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); });
+  detail.appendChild(dl);
+  detail.appendChild(el('p', 'road-summary', r.summary));
+
+  btn.addEventListener('click', () => {
+    const willOpen = !li.classList.contains('open');
+    list.querySelectorAll('.road').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.road-toggle').setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      li.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  li.appendChild(btn);
+  li.appendChild(detail);
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>

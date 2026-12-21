@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Alyssa's Guide to Witchcraft — Settings</title>
+<link rel="stylesheet" href="shared/styles.css">
+<script>try{var t=localStorage.getItem('guide-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="app-shell">
+  <main class="app-content">
+    <h2 id="themeHead">Theme</h2>
+    <p class="muted">Colors only. Your choice is saved on this device.</p>
+    <div class="theme-options" role="radiogroup" aria-labelledby="themeHead">
+      <label class="theme-option">
+        <input type="radio" name="theme" value="">
+        <span><strong>Herbarium</strong><span class="muted">Ivory pages, pine green and gold.</span><span class="swatches" aria-hidden="true"><span style="background:#F4EEDD"></span><span style="background:#FFFDF6"></span><span style="background:#1F3B2C"></span><span style="background:#7C8A5C"></span><span style="background:#2C6664"></span><span style="background:#B8912F"></span></span></span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" value="dark-academia">
+        <span><strong>Dark academia</strong><span class="muted">Espresso and leather with parchment, brass and oxblood.</span><span class="swatches" aria-hidden="true"><span style="background:#1E1814"></span><span style="background:#2A211B"></span><span style="background:#7A2F36"></span><span style="background:#C9A24E"></span><span style="background:#3E8A86"></span><span style="background:#E6D8BE"></span></span></span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" value="dark-forest">
+        <span><strong>Dark forest</strong><span class="muted">Deep greens with soft blush and muted gold.</span><span class="swatches" aria-hidden="true"><span style="background:#121A13"></span><span style="background:#0F2A1F"></span><span style="background:#3F4F3A"></span><span style="background:#C48A8F"></span><span style="background:#B08A4E"></span><span style="background:#E8E0D6"></span></span></span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" value="midnight-magic">
+        <span><strong>Midnight magic</strong><span class="muted">Moonlit blues with lavender, pale glow green and warm gold.</span><span class="swatches" aria-hidden="true"><span style="background:#071742"></span><span style="background:#142D4D"></span><span style="background:#25468D"></span><span style="background:#C9A2D5"></span><span style="background:#B4E4B7"></span><span style="background:#D5A25E"></span></span></span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" value="rose-court">
+        <span><strong>Rose Court</strong><span class="muted">Satin pinks and pastels with deep rose and gold.</span><span class="swatches" aria-hidden="true"><span style="background:#FBEAEE"></span><span style="background:#F3C3CF"></span><span style="background:#E4D6F2"></span><span style="background:#D3E5F5"></span><span style="background:#B8924A"></span><span style="background:#96365A"></span></span></span>
+      </label>
+    </div>
+    <p class="muted" role="status" id="themeNote"></p>
+  </main>
+</div>
+<script src="shared/nav.js"></script>
+<script>
+initNav({ page: 'settings', title: 'Settings' });
+(function () {
+  var KEY = 'guide-theme';
+  var cur = document.documentElement.getAttribute('data-theme') || '';
+  document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+    r.checked = r.value === cur;
+    r.addEventListener('change', function () {
+      var name = r.parentNode.querySelector('strong').textContent;
+      if (r.value) document.documentElement.setAttribute('data-theme', r.value);
+      else document.documentElement.removeAttribute('data-theme');
+      var note = document.getElementById('themeNote');
+      try { localStorage.setItem(KEY, r.value); note.textContent = name + ' is on. Saved on this device.'; }
+      catch (e) { note.textContent = name + ' is on for now, but this browser would not save it.'; }
+    });
+  });
+})();
+</script>
+</body>
+</html>

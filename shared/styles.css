@@ -546,3 +546,162 @@ html[data-theme="dark-academia"] .pair,
 html[data-theme="dark-academia"] .quote,
 html[data-theme="dark-academia"] .verse,
 html[data-theme="dark-academia"] .ib-shadow .word { color: var(--ivory); }
+
+/* ---- Dark forest, Midnight magic and Rose Court themes ---- */
+html[data-theme="dark-forest"] {
+  color-scheme: dark;
+  --page-bg: #121A13;
+  --header-bg: #0F2A1F;
+  --button-bg: #3F4F3A;
+  --ivory: #E8E0D6;
+  --ink: #E8E0D6;
+  --ink-soft: #BDB5A6;
+  --pine: #B08A4E;
+  --pine-deep: #0B120C;
+  --gold: #B08A4E;
+  --teal: #8DB89A;
+  --moss: #8A9A7A;
+  --moss-soft: #3F4F3A;
+  --rose: #C48A8F;
+  --rose-deep: #D9A9AD;
+  --surface: #0F2A1F;
+  --paper: #0F2A1F;
+  --paper-2: #183527;
+  --paper-3: #152E22;
+  --sage-pale: #1E3326;
+  --sage: #2F4230;
+  --sand: #3A3A28;
+  --ivory-dim: #2C3F2E;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+html[data-theme="midnight-magic"] {
+  color-scheme: dark;
+  --page-bg: #071742;
+  --header-bg: #142D4D;
+  --button-bg: #25468D;
+  --ivory: #E9E7F7;
+  --ink: #E9E7F7;
+  --ink-soft: #B7BEE4;
+  --pine: #C9A2D5;
+  --pine-deep: #050F2C;
+  --gold: #D5A25E;
+  --teal: #B4E4B7;
+  --moss: #7B86D5;
+  --moss-soft: #25468D;
+  --rose: #7B86D5;
+  --rose-deep: #B9BFF0;
+  --surface: #142D4D;
+  --paper: #142D4D;
+  --paper-2: #1B3763;
+  --paper-3: #18325A;
+  --sage-pale: #10275A;
+  --sage: #394D38;
+  --sand: #4A3A36;
+  --ivory-dim: #23406E;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+html[data-theme="rose-court"] {
+  color-scheme: light;
+  --page-bg: #FBEAEE;
+  --header-bg: #F3C3CF;
+  --button-bg: #96365A;
+  --ivory: #FFF8F6;
+  --ink: #5A3040;
+  --ink-soft: #7A4C5E;
+  --pine: #96365A;
+  --pine-deep: #4E2234;
+  --gold: #B8924A;
+  --teal: #74508F;
+  --moss: #B9778F;
+  --moss-soft: #E5B8C4;
+  --rose: #EDB1C1;
+  --rose-deep: #A84C70;
+  --surface: #FFF8F6;
+  --paper: #FFF3F4;
+  --paper-2: #FDE6EC;
+  --paper-3: #F8E0EA;
+  --sage-pale: #D3E5F5;
+  --sage: #E4D6F2;
+  --sand: #FBE9B8;
+  --ivory-dim: #F6D8E0;
+  --shadow: rgba(122, 48, 80, 0.16);
+}
+html[data-theme="dark-forest"] .app-header { color: var(--ivory); }
+html[data-theme="dark-forest"] .mantra,
+html[data-theme="dark-forest"] .core,
+html[data-theme="dark-forest"] .pair,
+html[data-theme="dark-forest"] .quote,
+html[data-theme="dark-forest"] .verse,
+html[data-theme="dark-forest"] .ib-shadow .word,
+html[data-theme="dark-forest"] .fc-btn,
+html[data-theme="dark-forest"] .fc-cell.today .dn,
+html[data-theme="dark-forest"] .p-greco-roman.mk-fixed { color: var(--ivory); }
+html[data-theme="dark-forest"] .pill,
+html[data-theme="dark-forest"] .btn.rose { color: var(--ivory); }
+html[data-theme="dark-forest"] .pill.gold,
+html[data-theme="dark-forest"] .pill.rose,
+html[data-theme="dark-forest"] .pill.teal,
+html[data-theme="dark-forest"] .btn.rose { color: var(--pine-deep); }
+html[data-theme="dark-forest"] svg circle[fill="var(--ivory)"] { fill: var(--surface); }
+html[data-theme="midnight-magic"] .app-header { color: var(--ivory); }
+html[data-theme="midnight-magic"] .mantra,
+html[data-theme="midnight-magic"] .core,
+html[data-theme="midnight-magic"] .pair,
+html[data-theme="midnight-magic"] .quote,
+html[data-theme="midnight-magic"] .verse,
+html[data-theme="midnight-magic"] .ib-shadow .word,
+html[data-theme="midnight-magic"] .fc-btn,
+html[data-theme="midnight-magic"] .fc-cell.today .dn,
+html[data-theme="midnight-magic"] .p-greco-roman.mk-fixed { color: var(--ivory); }
+html[data-theme="midnight-magic"] .pill,
+html[data-theme="midnight-magic"] .btn.rose { color: var(--ivory); }
+html[data-theme="midnight-magic"] .pill.gold,
+html[data-theme="midnight-magic"] .pill.rose,
+html[data-theme="midnight-magic"] .pill.teal,
+html[data-theme="midnight-magic"] .btn.rose { color: var(--pine-deep); }
+html[data-theme="midnight-magic"] svg circle[fill="var(--ivory)"] { fill: var(--surface); }
+html[data-theme="dark-forest"] .zwedge[fill="var(--moss-soft)"] { fill: #A9B48C; }
+html[data-theme="dark-forest"] .zwedge[fill="var(--paper-3)"] { fill: #E8E0D6; }
+html[data-theme="midnight-magic"] .zwedge[fill="var(--moss-soft)"] { fill: #B4E4B7; }
+html[data-theme="midnight-magic"] .zwedge[fill="var(--paper-3)"] { fill: #C9A2D5; }
+html[data-theme="dark-forest"] .toc-page .mark-knot path { fill: #8A9A7A; }
+html[data-theme="midnight-magic"] .toc-page .mark-knot path { fill: #7B86D5; }
+html[data-theme="rose-court"] .app-header { background: linear-gradient(110deg, #F3C3CF, #FDEAEE 45%, #EDB1C1); color: var(--pine); border-bottom: 2px solid var(--gold); }
+html[data-theme="rose-court"] .app-header h1,
+html[data-theme="rose-court"] .app-header .brand-icon,
+html[data-theme="rose-court"] .app-header .menu-btn,
+html[data-theme="rose-court"] .app-header .nav-btn,
+html[data-theme="rose-court"] .app-header .page-eyebrow { color: var(--pine); }
+html[data-theme="rose-court"] .app-header .menu-btn,
+html[data-theme="rose-court"] .app-header .nav-btn { border-color: rgba(150, 54, 90, 0.4); }
+html[data-theme="rose-court"] .nav-drawer { background: #FBE3E9; color: var(--ink); }
+html[data-theme="rose-court"] .nav-drawer a { color: var(--ink); }
+html[data-theme="rose-court"] .nav-drawer a.active { color: var(--pine); background: #FFF8F6; }
+html[data-theme="rose-court"] .nav-drawer .drawer-title { color: var(--pine); border-bottom-color: var(--gold); }
+html[data-theme="rose-court"] .nav-drawer .drawer-title .title-accent,
+html[data-theme="rose-court"] .nav-drawer a .glyph { color: #8A6A24; }
+html[data-theme="rose-court"] .btn:not(.secondary):not(.rose),
+html[data-theme="rose-court"] .tabs button.active,
+html[data-theme="rose-court"] .theme-choice[aria-pressed="true"],
+html[data-theme="rose-court"] .fc-btn[aria-pressed="true"] { background: linear-gradient(110deg, #96365A, #B05678 45%, #8E3054); }
+html[data-theme="rose-court"] .pill.gold { background: var(--sand); }
+
+/* ---- Settings page theme tiles ---- */
+.theme-options { display: grid; gap: 12px; margin: 14px 0; }
+.theme-option { display: flex; gap: 12px; align-items: flex-start; padding: 14px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--moss-soft); border-radius: 14px; }
+.theme-option:has(input:checked) { border: 2px solid var(--pine); padding: 13px; }
+.theme-option input { width: 24px; height: 24px; margin-top: 2px; flex-shrink: 0; accent-color: var(--pine); }
+.theme-option strong { display: block; color: var(--pine); font-family: var(--font-display); font-size: 1.25rem; }
+.theme-option .muted { display: block; }
+.theme-option .swatches { display: flex; gap: 6px; margin-top: 8px; }
+.theme-option .swatches span { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.45); }
+a.theme-choice { display: inline-block; text-decoration: none; }
+
+/* Zodiac wheel: dark date text and matching legend swatches in the new dark themes. */
+html[data-theme="dark-forest"] .zdates,
+html[data-theme="midnight-magic"] .zdates { fill: var(--pine-deep); }
+html[data-theme="dark-forest"] #elementLegend i[style*="moss-soft"] { background: #A9B48C !important; }
+html[data-theme="dark-forest"] #elementLegend i[style*="paper-3"] { background: #E8E0D6 !important; }
+html[data-theme="midnight-magic"] #elementLegend i[style*="moss-soft"] { background: #B4E4B7 !important; }
+html[data-theme="midnight-magic"] #elementLegend i[style*="paper-3"] { background: #C9A2D5 !important; }

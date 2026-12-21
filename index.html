@@ -176,6 +176,11 @@
             <span><span class="entry-name">Alchemy</span><span class="entry-desc">The four stages of transmutation, in the vessel and in you.</span></span>
             <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
           </a>
+          <a class="entry" href="compass.html">
+            <span class="glyph" aria-hidden="true">✢</span>
+            <span><span class="entry-name">The Witch’s Compass</span><span class="entry-desc">Four roads of fire, earth, water and air, after Elwynn Green.</span></span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </a>
         </div>
       </section>
 
@@ -213,13 +218,8 @@
       </section>
 
     </div>
-    <section class="theme-bar" aria-labelledby="themeHead">
-      <h2 id="themeHead">Theme</h2>
-      <div class="theme-choices" role="group" aria-label="Choose a theme">
-        <button type="button" class="theme-choice" data-theme-choice="">Herbarium</button>
-        <button type="button" class="theme-choice" data-theme-choice="dark-academia">Dark academia</button>
-      </div>
-      <p class="theme-note">Saved on this device.</p>
+    <section class="theme-bar">
+      <a class="theme-choice" href="settings.html">⚙ Settings</a>
     </section>
 
     <div class="page-end"></div>
@@ -227,26 +227,13 @@
   </main>
 </div>
 <script>
-(function () {
-  var KEY = 'guide-theme';
-  function show(t) {
+window.addEventListener('pageshow', function () {
+  try {
+    var t = localStorage.getItem('guide-theme');
     if (t) document.documentElement.setAttribute('data-theme', t);
     else document.documentElement.removeAttribute('data-theme');
-    document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === (t || '')));
-    });
-  }
-  var cur = '';
-  try { cur = localStorage.getItem(KEY) || ''; } catch (e) {}
-  show(cur);
-  document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = b.getAttribute('data-theme-choice');
-      try { localStorage.setItem(KEY, t); } catch (e) {}
-      show(t);
-    });
-  });
-})();
+  } catch (e) {}
+});
 </script>
 </body>
 </html>

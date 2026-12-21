@@ -40,6 +40,7 @@
     { id: 'spellcrafting', href: 'spellcrafting.html', label: 'Spellcrafting', glyph: '✦' },
     { id: 'pyramid', href: 'pyramid.html', label: "Witches' Pyramid", glyph: '▲' },
     { id: 'alchemy', href: 'alchemy.html', label: 'Alchemy', glyph: '⚗' },
+    { id: 'compass', href: 'compass.html', label: "The Witch's Compass", glyph: '✢' },
     { id: 'herbs', href: 'herbs.html', label: 'Herbs', glyph: '❧' },
     { id: 'crystals', href: 'crystals.html', label: 'Crystals', glyph: '◆' },
     { id: 'metals', href: 'metals.html', label: 'Metals', glyph: '⚒' },
@@ -48,7 +49,17 @@
     { id: 'principles', href: 'principles.html', label: 'Principles', glyph: '◈' },
     { id: 'spells', href: 'spells.html', label: 'Spells', glyph: '✒' },
     { id: 'runes', href: 'runes.html', label: 'Runes', glyph: 'ᚠ' },
+    { id: 'settings', href: 'settings.html', label: 'Settings', glyph: '⚙' },
   ];
+
+  // Pages restored by the Back button pick up a theme changed since they loaded.
+  window.addEventListener('pageshow', () => {
+    try {
+      const t = localStorage.getItem('guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else document.documentElement.removeAttribute('data-theme');
+    } catch (e) {}
+  });
 
   window.initNav = function ({ page, title, eyebrow }) {
     const up = PARENT[page];
